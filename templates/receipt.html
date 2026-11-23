@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Trade receipt · TradeSim{% endblock %}
+{% block content %}
+<section class="welcome-card portfolio-card" aria-labelledby="page-heading">
+  <p class="eyebrow">COMPLETED SIMULATED TRADE</p>
+  <h1 id="page-heading">{{ trade.trade_type }} · {{ trade.symbol }}</h1>
+  <p>Receipt #{{ trade.id }} · {{ trade.created_at }} (UTC)</p>
+  <dl class="facts">
+    <dt>Shares</dt><dd>{{ trade.shares }}</dd>
+    <dt>Execution price per share</dt><dd>{{ trade.price_cents|money }} USD</dd>
+    <dt>Total {{ 'spent' if trade.trade_type=='BUY' else 'received' }}</dt><dd>{{ trade.total_cents|money }}</dd>
+    <dt>Cash after this trade</dt><dd>{{ trade.cash_after_cents|money if trade.cash_after_cents is not none else 'Unavailable for this older record' }}</dd>
+    {% if trade.trade_type=='SELL' %}
+    <dt>Allocated purchase cost</dt><dd>{{ trade.allocated_cost|money if trade.allocated_cost is not none else 'Unavailable' }}</dd>
+    <dt>Realised gain/loss</dt><dd>{{ trade.realized|signed_money if trade.realized is not none else 'Unavailable' }} · {{ trade.realized_percent or 'Percentage unavailable' }}</dd>
+    {% endif %}
+  </dl>
+  <p class="field-help">Source: {{ trade.source }}.</p>
+  {% if trade.quote_observed_at %}<p class="field-help">Quote observation: {{ trade.quote_observed_at }} ({{ 'UTC minute bar close' if trade.quote_kind=='minute' else 'daily close trading date' }}).</p>{% endif %}
+  <p>These execution facts stay fixed when market prices change. {% if trade.trade_type=='BUY' %}A purchase has no realised profit. Your Portfolio shows the later gain or loss on shares you still hold.{% endif %}</p>
+  <div class="action-links"><a href="{{ url_for('portfolio') }}">View portfolio →</a><a href="{{ url_for('history') }}">Transaction history →</a></div>
+</section>
+{% endblock %}

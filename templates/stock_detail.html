@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}{{ stock.symbol }} · Stocks · TradeSim{% endblock %}
+{% block content %}
+<section class="welcome-card portfolio-card" aria-labelledby="page-heading">
+  <p class="eyebrow">{{ 'ONLINE MARKET · SIMULATED TRADES' if stock.is_online else 'FICTIONAL COMPANY' }}</p>
+  <h1 id="page-heading">{{ stock.symbol }}</h1>
+  <p>{{ stock.company_name }} · {{ stock.sector }}</p>
+  {% if stock.is_online %}
+  {% include 'market_controls.html' %}
+  {% include 'market_quote.html' %}
+  <dl class="facts"><dt>Simulated buy price per share</dt><dd>{{ stock.quote.price_cents|money if stock.quote else 'Unavailable' }}</dd><dt>Simulated sell price per share</dt><dd>{{ stock.quote.price_cents|money if stock.quote else 'Unavailable' }}</dd></dl>
+  <p class="field-help">Both sides use the same reviewed price. No spread or fees. {{ stock.quote.message if stock.quote else '' }}</p>
+  <section class="price-history" aria-labelledby="chart-heading">
+    <h2 id="chart-heading">Daily price history</h2>
+    <nav class="chart-ranges" aria-label="Price chart range">{% for period,label in [('1mo','1 month'),('3mo','3 months'),('1y','1 year')] %}<a href="{{ url_for('stock_detail',symbol=stock.symbol,period=period) }}"{% if chart.period==period %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+    <p class="field-help">Daily Close in USD. {{ chart.adjustment }}</p>
+    <p class="field-help">History checked: {{ chart.checked_at or 'Not yet available' }}{% if chart.checked_at %} (UTC){% endif %}. {% if chart.stale %}Cached history may be out of date.{% endif %}</p>
+    {% if chart.points %}
+      <div class="chart-container"><canvas id="price-chart" role="img" aria-label="{{ stock.symbol }} daily closing prices in USD. The dated data table below provides every value." aria-describedby="chart-description"></canvas></div>
+      <script id="chart-data" type="application/json">{{ chart|tojson }}</script>
+      <p id="chart-description" class="field-help">The latest-price card may include a later intraday observation. A daily chart point marked provisional is still in progress.</p>
+      <details class="chart-table"><summary>Read the dated chart values ({{ chart.points|length }} observations)</summary><div class="table-scroll"><table class="data-table"><caption>{{ stock.symbol }} daily Close values — USD</caption><thead><tr><th scope="col">Trading date</th><th scope="col">Close (USD)</th><th scope="col">Status</th></tr></thead><tbody>{% for point in chart.points %}<tr><td>{{ point.date }}</td><td>{{ point.close_cents|money }}</td><td>{{ 'Completed' if point.complete else 'Provisional' }}</td></tr>{% endfor %}</tbody></table></div></details>
+    {% else %}<p>No price history is available yet. Refresh prices to request it. No chart values have been invented.</p>{% endif %}
+  </section>
+  {% else %}
+  {% if stock.legacy %}<p class="market-warning">Legacy fictional company. Its saved records remain readable; online-mode trading is disabled.</p>{% endif %}
+  <p class="sample-notice">Fictional sample data — not live market prices.</p>
+  {% if stock.quote %}
+    <p class="stock-price">{{ stock.quote.price_cents|money }}</p>
+    <p class="field-help">Latest saved sample: {{ stock.quote.recorded_at }} (UTC). These frozen prices are used only for classroom practice.</p>
+    <table class="data-table"><caption>Sample price history</caption>
+      <thead><tr><th scope="col">Sample time (UTC)</th><th scope="col">Virtual USD</th></tr></thead>
+      <tbody>{% for quote in stock.history %}<tr><td>{{ quote.recorded_at }}</td><td>{{ quote.price_cents|money }}</td></tr>{% endfor %}</tbody>
+    </table>
+  {% else %}<p>No sample price loaded.</p>{% endif %}
+  {% endif %}
+  <p><a class="back-link" href="{{ url_for('trend_detail', symbol=stock.symbol) }}">Explain {{ stock.symbol }} {{ 'daily' if stock.is_online else 'sample' }} pattern →</a></p>
+  {% if stock.quote and not stock.legacy %}<p><a class="back-link" href="{{ url_for('buy', symbol=stock.symbol) }}">Buy with virtual cash →</a></p><p><a class="back-link" href="{{ url_for('sell', symbol=stock.symbol) }}">Sell practice shares →</a></p>{% endif %}
+  <a class="back-link" href="{{ url_for('stocks') }}">Back to Stocks →</a>
+</section>
+{% endblock %}

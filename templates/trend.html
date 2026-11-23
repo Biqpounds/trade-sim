@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}{{ stock.symbol }} · Learn · TradeSim{% endblock %}
+{% block content %}
+{% set analysis = stock.analysis %}
+<section class="welcome-card portfolio-card" aria-labelledby="page-heading">
+  <p class="eyebrow">Rule-based explainer · five {{ 'completed daily observations' if stock.is_online else 'saved samples' }}</p>
+  <h1 id="page-heading">{{ stock.symbol }} {{ 'daily' if stock.is_online else 'sample' }} pattern</h1>
+  <p>{{ stock.company_name }} · {{ stock.sector }}</p>
+  {% if stock.is_online %}<p class="sample-notice">Yahoo Finance via yfinance. Daily Close, split-adjusted by the provider and not dividend-adjusted. These observations are separate from your trade execution prices.</p><p class="field-help">History checked: {{ stock.market_status.history_checked_at or 'Unavailable' }}{% if stock.market_status.history_checked_at %} (UTC){% endif %}. Refresh on the stock details page for newer data.</p>
+  {% else %}<p class="sample-notice">Fictional sample data — not live market prices.</p>{% endif %}
+  {% if stock.analysis_notice %}<p class="market-warning">{{ stock.analysis_notice }}</p>{% endif %}
+  {% if analysis.label %}
+    <section class="stock-card" aria-labelledby="pattern-heading">
+      <h2 id="pattern-heading">{{ analysis.label }}</h2>
+      <p>{{ analysis.reason }}</p>
+      <p>The latest price is <strong>{{ analysis.average_relation }}</strong> the exact five-sample average.</p>
+    </section>
+    <p>Window: <time>{{ analysis.samples[0].recorded_at[:10] if stock.is_online else analysis.samples[0].recorded_at }}</time> to <time>{{ analysis.samples[-1].recorded_at[:10] if stock.is_online else analysis.samples[-1].recorded_at }}</time> ({{ 'exchange trading dates' if stock.is_online else 'UTC' }}).</p>
+    <div class="metric-grid">
+      <div class="metric"><h3>Latest saved price</h3><p>{{ analysis.samples[-1].price_cents|money }}</p></div>
+      <div class="metric"><h3>Five-sample average</h3><p>{{ analysis.average_cents|money }}</p></div>
+      <div class="metric"><h3>Sample price change</h3><p>{{ analysis.price_change_cents|signed_money }}</p></div>
+      <div class="metric"><h3>Sample price change (%)</h3><p>{{ analysis.percent_change }}</p></div>
+    </div>
+    <p class="field-help">Change compares the first and last sample prices, not your portfolio return. The average is rounded to cents and the percentage to two decimal places. The rule uses unrounded values; displayed amounts can look equal even when the exact average differs by a fraction of a cent.</p>
+  {% elif stock.analysis_notice %}
+    <h2>Pattern unavailable</h2><p>The observations cannot support a reliable classroom comparison. See the reason above.</p>
+  {% else %}
+    <h2>Not enough samples</h2>
+    <p>{{ analysis.count }} of 5 required samples available. The explainer needs five valid prices before it can calculate an average, change, or pattern.</p>
+  {% endif %}
+  {% if not stock.analysis_notice %}<section class="portfolio-section" aria-labelledby="insight-heading">
+    <h2 id="insight-heading">What does this mean?</h2>
+    <p>{{ insight.summary }}</p>
+    <p>{{ insight.explanation }}</p>
+    <p><strong>Learning concept:</strong> {{ insight.concept }}</p>
+    {% if insight.range_cents is not none %}<p>Sample range: <strong>{{ insight.range_cents|value_money }}</strong> (highest minus lowest selected price). This describes the saved window, not investment risk.</p>{% endif %}
+    <p><strong>Reflection question:</strong> {{ insight.reflection }}</p>
+    <p class="field-help">{{ insight.notice }}</p>
+  </section>{% endif %}
+  {% if analysis.samples %}
+    <table class="data-table">
+      <caption>Selected sample prices · oldest to newest</caption>
+      <thead><tr><th scope="col">{{ 'Trading date' if stock.is_online else 'Sample time (UTC)' }}</th><th scope="col">{{ 'Close (USD)' if stock.is_online else 'Virtual USD' }}</th></tr></thead>
+      <tbody>{% for sample in analysis.samples %}<tr><td><time>{{ sample.recorded_at[:10] if stock.is_online else sample.recorded_at }}</time></td><td>{{ sample.price_cents|money }}</td></tr>{% endfor %}</tbody>
+    </table>
+  {% elif not stock.analysis_notice %}<p>No eligible prices have been loaded for this stock.</p>{% endif %}
+  <section class="portfolio-section" aria-labelledby="method-heading">
+    <h2 id="method-heading">How to check the result</h2>
+    <p>The five-sample average includes the newest sample. Add the five prices and divide by five. The sample percentage change is (last price − first price) ÷ first price × 100.</p>
+    <p>Compare each price with the next to find four steps. All equal gives Flat. No decreases and a latest price above the exact average gives Rising. No increases and a latest price below it gives Falling. A window with both increases and decreases gives Mixed. Zero-change steps are allowed; the threshold is zero cents.</p>
+    <p>{{ 'Only the latest five completed trading sessions are used, with exchange trading dates.' if stock.is_online else 'These are five observations, not necessarily five days. Only the latest five saved samples are used.' }}</p>
+  </section>
+  <section class="portfolio-section" aria-labelledby="limits-heading">
+    <h2 id="limits-heading">Understand the limits</h2>
+    <p>This is a human-written rule system, not a trained machine-learning model. It does not predict future prices or give a reason to buy or sell. Other methods can describe the same observations differently.</p>
+    <p>{{ 'Provider history can be delayed or revised. These five daily observations cannot establish what happens next.' if stock.is_online else 'Frozen or sparse fictional samples cannot establish a real market trend.' }} This explanation uses only saved company and price facts, not your account information.</p>
+  </section>
+  <p><a class="back-link" href="{{ url_for('stock_detail', symbol=stock.symbol) }}">Back to {{ stock.symbol }} details →</a></p>
+  <a class="back-link" href="{{ url_for('learn') }}">Learn about the method →</a>
+</section>
+{% endblock %}

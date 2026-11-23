@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Portfolio · TradeSim{% endblock %}
+
+{% block content %}
+  <section class="welcome-card portfolio-card" aria-labelledby="page-heading">
+    <p class="eyebrow">YOUR PRACTICE ACCOUNT</p>
+    <h1 id="page-heading">Portfolio</h1>
+    <p class="private-identity">Private page for <strong>{{ account_name }}</strong>.</p>
+    {% if config.get('MARKET_MODE')=='online' %}{% include 'market_controls.html' %}{% endif %}
+
+    <section class="portfolio-section" aria-labelledby="cash-heading">
+      <h2 id="cash-heading">Virtual cash (USD)</h2>
+      <p class="cash-value" id="cash-value">{{ cash_display }}</p>
+      <p class="field-help">Pretend money for simulated trades. Viewing this page does not add or spend money.</p>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="value-heading">
+      <h2 id="value-heading">{{ dashboard.valuation_label if config.get('MARKET_MODE')=='online' else 'Value at saved sample prices' }}</h2>
+      {% if config.get('MARKET_MODE')=='online' %}<p class="field-help">Valuations use saved Yahoo observations and can change after a successful price refresh. Purchase costs and completed sales stay fixed.</p>
+      {% if dashboard.has_legacy %}<p class="market-warning">This total includes legacy fictional holdings at frozen sample values. This account cannot enter the online-market rankings.</p>{% endif %}
+      {% else %}<p class="sample-notice">Fictional sample data — not live market prices.</p>{% endif %}
+      {% if dashboard.total_value is none %}<p class="error-summary">{{ 'At least one holding needs a verified price or consistent purchase and corporate-action evidence.' if config.get('MARKET_MODE')=='online' else 'At least one holding is missing a saved sample price.' }} Affected totals are unavailable; cash is still shown accurately.</p>{% endif %}
+      <div class="metric-grid">
+      {% for label, amount in [('Total virtual value',dashboard.total_value), ('Change since starting cash',dashboard.gain_since_start), ('Unrealized result',dashboard.unrealized), ('Realized result',dashboard.realized), ('Remaining cost basis',dashboard.cost_basis)] %}
+        <div class="metric"><h3>{{ label }}</h3><p>{{ amount|value_money if amount is not none else 'Unavailable' }}</p></div>
+      {% endfor %}
+        <div class="metric"><h3>Return since start</h3><p>{{ dashboard.return_percent if dashboard.return_percent is not none else 'Unavailable' }}</p></div>
+        {% if config.get('MARKET_MODE')=='online' %}<div class="metric"><h3>Total holdings value</h3><p>{{ dashboard.holdings_value|value_money if dashboard.holdings_value is not none else 'Unavailable' }}</p></div><div class="metric"><h3>Combined trading result</h3><p>{{ dashboard.combined_result|value_money if dashboard.combined_result is not none else 'Unavailable' }}</p></div>{% endif %}
+      </div>
+      <p class="field-help">Total = cash + holdings at their saved {{ 'market' if config.get('MARKET_MODE')=='online' else 'sample' }} prices. Change and return compare with the $10,000 starting cash. Unrealized results belong to shares still held; realized results come from completed sales.</p>
+      {% if dashboard.realized is none %}<p class="field-help">A past sale has no saved allocated cost, so its realized result cannot be reconstructed reliably.</p>{% endif %}
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="holdings-heading">
+      <h2 id="holdings-heading">Holdings</h2>
+      {% if holdings %}
+        <table class="holdings-table" id="holdings-table">
+          <caption>Your saved practice holdings</caption>
+          <colgroup><col class="symbol-column" /><col class="company-column" /><col class="shares-column" /></colgroup>
+          <thead><tr><th scope="col">Symbol</th><th scope="col">Company</th><th scope="col">Shares</th></tr></thead>
+          <tbody>
+            {% for holding in holdings %}
+              <tr><td>{{ holding['symbol'] }}</td><td>{{ holding['company_name'] }}</td><td>{{ holding['shares'] }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p id="holdings-empty">You do not own any practice stocks yet.</p>
+        <p class="field-help">Explore Stocks to make a simulated purchase with virtual cash.</p>
+      {% endif %}
+    </section>
+
+    {% if dashboard.positions %}
+    <section class="portfolio-section" aria-labelledby="positions-heading">
+      <h2 id="positions-heading">Position details</h2>
+      <div class="stock-list">{% for position in dashboard.positions %}
+        <article class="stock-card"><h3>{{ position.symbol }} · {{ position.company_name }}</h3>
+          {% if config.get('MARKET_MODE')=='online' %}
+          {% if position.reason %}<p class="market-warning">{{ position.reason }}</p>{% endif %}
+          {% if position.market_status and position.market_status.quote %}<p class="field-help">{{ position.market_status.quote.observation_label }}: {{ position.market_status.quote.observed_at }}. Last successful check: {{ position.market_status.checked_at }} (UTC). {{ position.market_status.status }}.</p>{% endif %}
+          {% if position.market_status and position.market_status.quote %}<p class="field-help">Observation age: {{ position.market_status.quote.age_label }}. Calculated when this page loads.</p>{% endif %}
+          <p class="result-label {{ 'result-gain' if position.gain_cents is not none and position.gain_cents>0 else 'result-loss' if position.gain_cents is not none and position.gain_cents<0 else '' }}">{{ position.gain_label }}{% if position.gain_cents is not none %}: {{ position.gain_cents|value_money }}{% endif %}{% if position.gain_percent %} ({{ position.gain_percent }}){% endif %}</p>
+          <dl class="facts"><dt>Shares owned</dt><dd>{{ position.shares }}</dd><dt>Average purchase cost per share</dt><dd>{{ position.average_cost_cents|money }}</dd><dt>Remaining purchase cost</dt><dd>{{ position.cost_basis_cents|money }}</dd><dt>Latest available price</dt><dd>{{ position.price_cents|money if position.price_cents is not none else 'Unavailable' }}</dd><dt>Holding value</dt><dd>{{ position.value_cents|value_money if position.value_cents is not none else 'Unavailable' }}</dd><dt>Lifetime realised result for {{ position.symbol }}</dt><dd>{{ position.lifetime_realized|value_money if position.lifetime_realized is not none else 'Unavailable' }}</dd><dt>First purchase in current holding (UTC)</dt><dd>{{ position.first_purchase_at or 'Unavailable' }}</dd><dt>Latest purchase (UTC)</dt><dd>{{ position.last_purchase_at or 'Unavailable' }}</dd></dl>
+          <p class="field-help">Unrealised gain/loss = holding value − remaining purchase cost. It becomes a realised result when you sell. A displayed average is rounded; the stored pooled cost drives calculations.</p>
+          {% else %}
+          <p class="field-help">Sample time: {{ position.quote_time if position.quote_time else 'Unavailable' }}{% if position.quote_time %} (UTC){% endif %}</p>
+          <dl class="facts"><dt>Saved sample price</dt><dd>{{ position.price_cents|money if position.price_cents is not none else 'Unavailable' }}</dd><dt>Sample value</dt><dd>{{ position.value_cents|value_money if position.value_cents is not none else 'Unavailable' }}</dd><dt>Remaining cost</dt><dd>{{ position.cost_basis_cents|money }}</dd><dt>Unrealized result</dt><dd>{{ position.gain_cents|value_money if position.gain_cents is not none else 'Unavailable' }}</dd></dl>
+          {% endif %}
+          <a class="back-link" href="{{ url_for('stock_detail',symbol=position.symbol) }}">View {{ position.symbol }} and trade →</a>
+        </article>
+      {% endfor %}</div>
+    </section>
+    {% endif %}
+    <section class="portfolio-section" aria-labelledby="allocation-heading">
+      <h2 id="allocation-heading">Virtual asset allocation</h2>
+      {% for item in dashboard.allocation %}
+        <div class="allocation-row"><label for="allocation-{{ loop.index }}">{{ item.label }} · {{ item.percent }}</label><meter id="allocation-{{ loop.index }}" min="0" max="100" value="{{ item.percent[:-1] }}">{{ item.percent }}</meter></div>
+      {% else %}<p class="field-help">Allocation is unavailable when total value is zero or a holding cannot be valued.</p>{% endfor %}
+    </section>
+    <p class="field-help">Stocks provides simulated buying and selling. History preserves completed trades and their execution prices.</p>
+    <a class="back-link" href="{{ url_for('stocks') }}">Explore Stocks →</a>
+    <a class="back-link" href="{{ url_for('home') }}">Back to Home <span aria-hidden="true">→</span></a>
+  </section>
+{% endblock %}

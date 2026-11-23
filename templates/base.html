@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}TradeSim{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-content">
+        <p class="brand">Trade<span>Sim</span></p>
+        {% if config.get('DEMO_MODE') %}<p class="demo-notice">Demo mode · disposable practice accounts</p>{% endif %}
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            {% for endpoint, label in [
+              ('home', 'Home'), ('stocks', 'Stocks'), ('portfolio', 'Portfolio'),
+              ('history', 'History'), ('leaderboard', 'Leaderboard'), ('learn', 'Learn')
+            ] %}
+              <li>
+                <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint or (endpoint == 'stocks' and request.endpoint in ['stock_detail', 'buy', 'sell']) or (endpoint == 'learn' and request.endpoint == 'trend_detail') %} aria-current="page"{% endif %}>{{ label }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+        <div class="account-controls" role="region" aria-label="Account controls">
+          {% if g.user %}
+            <p class="account-identity">Signed in as <strong>{{ g.user['username'] }}</strong></p>
+            <form method="post" action="{{ url_for('auth.logout') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="account-button" type="submit">Log Out</button>
+            </form>
+          {% else %}
+            {% for endpoint, label in [('auth.register', 'Create Account'), ('auth.login', 'Log In')] %}
+              <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content" id="main-content" tabindex="-1">
+      {% for message in get_flashed_messages() %}
+        <p class="success-message" role="status">{{ message }}</p>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <p>No real money and no real trades are involved.</p>
+      <p>Educational use only; not financial advice.</p>
+    </footer>
+    {% if config.get('MARKET_MODE') == 'online' %}
+      {% if chart is defined and chart %}<script src="{{ url_for('static',filename='vendor/chart.umd.js') }}" defer></script>{% endif %}
+      <script src="{{ url_for('static',filename='market.js') }}" defer></script>
+    {% endif %}
+  </body>
+</html>

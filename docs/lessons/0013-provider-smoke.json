@@ -1,0 +1,174 @@
+{
+  "started_at_utc": "2026-11-16T03:17:12Z",
+  "finished_at_utc": "2026-11-16T03:17:20Z",
+  "yfinance_version": "1.2.0",
+  "source": "Yahoo Finance via yfinance",
+  "account_data_sent": false,
+  "results": [
+    {
+      "symbol": "AAPL",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 35640
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    },
+    {
+      "symbol": "AMZN",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 26661
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    },
+    {
+      "symbol": "GOOGL",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 29579
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    },
+    {
+      "symbol": "JPM",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 34632
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    },
+    {
+      "symbol": "KO",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 9927
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    },
+    {
+      "symbol": "META",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 64199
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    },
+    {
+      "symbol": "MSFT",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 52431
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    },
+    {
+      "symbol": "NFLX",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 6214
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": [
+        {
+          "date": "2025-11-17",
+          "ratio": "10.0"
+        }
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 16282
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    },
+    {
+      "symbol": "TSLA",
+      "success": true,
+      "currency": "USD",
+      "quote": {
+        "kind": "minute",
+        "observed_at": "2026-11-13T21:00:00Z",
+        "recorded_at": "2026-11-13T21:00:00Z",
+        "price_cents": 39014
+      },
+      "daily_points": 251,
+      "first_date": "2025-11-14",
+      "last_date": "2026-11-13",
+      "coverage_end": "2026-11-15",
+      "splits": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {"symbol":"ACME","price_cents":11600,"recorded_at":"2026-01-01T12:00:00Z"},
+  {"symbol":"ACME","price_cents":11800,"recorded_at":"2026-01-02T12:00:00Z"},
+  {"symbol":"ACME","price_cents":12000,"recorded_at":"2026-01-03T12:00:00Z"},
+  {"symbol":"ACME","price_cents":12300,"recorded_at":"2026-01-04T12:00:00Z"},
+  {"symbol":"ACME","price_cents":12500,"recorded_at":"2026-01-05T12:00:00Z"},
+  {"symbol":"BRAVO","price_cents":8400,"recorded_at":"2026-01-01T12:00:00Z"},
+  {"symbol":"BRAVO","price_cents":8300,"recorded_at":"2026-01-02T12:00:00Z"},
+  {"symbol":"BRAVO","price_cents":8200,"recorded_at":"2026-01-03T12:00:00Z"},
+  {"symbol":"BRAVO","price_cents":8100,"recorded_at":"2026-01-04T12:00:00Z"},
+  {"symbol":"BRAVO","price_cents":8000,"recorded_at":"2026-01-05T12:00:00Z"},
+  {"symbol":"CEDAR","price_cents":5000,"recorded_at":"2026-01-01T12:00:00Z"},
+  {"symbol":"CEDAR","price_cents":5000,"recorded_at":"2026-01-02T12:00:00Z"},
+  {"symbol":"CEDAR","price_cents":5000,"recorded_at":"2026-01-03T12:00:00Z"},
+  {"symbol":"CEDAR","price_cents":5000,"recorded_at":"2026-01-04T12:00:00Z"},
+  {"symbol":"CEDAR","price_cents":5000,"recorded_at":"2026-01-05T12:00:00Z"}
+]

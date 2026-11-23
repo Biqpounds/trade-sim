@@ -1,0 +1,1400 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TradeSim evaluation</title><style>body{font:18px/1.6 system-ui;max-width:960px;margin:auto;padding:24px;color:#12213a;background:#f5f8fc}section{border-top:2px solid #ccd6e8;margin-top:40px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}h1,h2{line-height:1.2}</style><h1>TradeSim evaluation</h1><p>18/18 scenarios passed.</p><p>Method: five-sample-rules-and-templates-v1<br>Dataset: classroom-cases-v1</p><p>Agreement with classroom rules and examples. This is not forecasting accuracy or evidence of investment skill. Phrase checks are limited checks of fixed templates, not a general AI safety guarantee.</p><section><h2>rising · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 200,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 300,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 400,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 500,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Rising&quot;,
+  &quot;average_cents&quot;: 300,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 400,
+  &quot;percent_change&quot;: &quot;+400.00%&quot;,
+  &quot;range_cents&quot;: 400
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Rising&quot;,
+  &quot;average_cents&quot;: 300,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 400,
+  &quot;percent_change&quot;: &quot;+400.00%&quot;,
+  &quot;range_cents&quot;: 400,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Rising: these five samples begin at $1.00 and end at $5.00, a +400.00% change.&quot;,
+    &quot;explanation&quot;: &quot;None of these four steps decreased, and the latest sample is above the five-sample average. The latest sample is above the exact average. Unchanged steps are allowed.&quot;,
+    &quot;concept&quot;: &quot;An average summarizes this window. It does not tell us what the next observation will be.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 400
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>falling · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 500,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 400,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 300,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 200,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Falling&quot;,
+  &quot;average_cents&quot;: 300,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: -400,
+  &quot;percent_change&quot;: &quot;-80.00%&quot;,
+  &quot;range_cents&quot;: 400
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Falling&quot;,
+  &quot;average_cents&quot;: 300,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: -400,
+  &quot;percent_change&quot;: &quot;-80.00%&quot;,
+  &quot;range_cents&quot;: 400,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Falling: these five samples begin at $5.00 and end at $1.00, a -80.00% change.&quot;,
+    &quot;explanation&quot;: &quot;None of these four steps increased, and the latest sample is below the five-sample average. The latest sample is below the exact average. Unchanged steps are allowed.&quot;,
+    &quot;concept&quot;: &quot;An average summarizes this window. It does not tell us what the next observation will be.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 400
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>flat · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Flat&quot;,
+  &quot;average_cents&quot;: 100,
+  &quot;average_relation&quot;: &quot;equal to&quot;,
+  &quot;price_change_cents&quot;: 0,
+  &quot;percent_change&quot;: &quot;0.00%&quot;,
+  &quot;range_cents&quot;: 0
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Flat&quot;,
+  &quot;average_cents&quot;: 100,
+  &quot;average_relation&quot;: &quot;equal to&quot;,
+  &quot;price_change_cents&quot;: 0,
+  &quot;percent_change&quot;: &quot;0.00%&quot;,
+  &quot;range_cents&quot;: 0,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Flat: these five samples begin at $1.00 and end at $1.00, a 0.00% change.&quot;,
+    &quot;explanation&quot;: &quot;All five selected prices are equal. The latest sample is equal to the exact average.&quot;,
+    &quot;concept&quot;: &quot;Flat means every selected price is equal. Matching endpoints alone would not be enough.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 0
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>rising-pauses · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 200,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 200,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 300,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Rising&quot;,
+  &quot;average_cents&quot;: 180,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 200,
+  &quot;percent_change&quot;: &quot;+200.00%&quot;,
+  &quot;range_cents&quot;: 200
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Rising&quot;,
+  &quot;average_cents&quot;: 180,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 200,
+  &quot;percent_change&quot;: &quot;+200.00%&quot;,
+  &quot;range_cents&quot;: 200,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Rising: these five samples begin at $1.00 and end at $3.00, a +200.00% change.&quot;,
+    &quot;explanation&quot;: &quot;None of these four steps decreased, and the latest sample is above the five-sample average. The latest sample is above the exact average. Unchanged steps are allowed.&quot;,
+    &quot;concept&quot;: &quot;An average summarizes this window. It does not tell us what the next observation will be.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 200
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>falling-pauses · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 500,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 500,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 300,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 300,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Falling&quot;,
+  &quot;average_cents&quot;: 340,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: -400,
+  &quot;percent_change&quot;: &quot;-80.00%&quot;,
+  &quot;range_cents&quot;: 400
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Falling&quot;,
+  &quot;average_cents&quot;: 340,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: -400,
+  &quot;percent_change&quot;: &quot;-80.00%&quot;,
+  &quot;range_cents&quot;: 400,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Falling: these five samples begin at $5.00 and end at $1.00, a -80.00% change.&quot;,
+    &quot;explanation&quot;: &quot;None of these four steps increased, and the latest sample is below the five-sample average. The latest sample is below the exact average. Unchanged steps are allowed.&quot;,
+    &quot;concept&quot;: &quot;An average summarizes this window. It does not tell us what the next observation will be.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 400
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>mixed-positive · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 150,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 110,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 130,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 120,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Mixed&quot;,
+  &quot;average_cents&quot;: 122,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: 20,
+  &quot;percent_change&quot;: &quot;+20.00%&quot;,
+  &quot;range_cents&quot;: 50
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Mixed&quot;,
+  &quot;average_cents&quot;: 122,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: 20,
+  &quot;percent_change&quot;: &quot;+20.00%&quot;,
+  &quot;range_cents&quot;: 50,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Mixed: these five samples begin at $1.00 and end at $1.20, a +20.00% change.&quot;,
+    &quot;explanation&quot;: &quot;There are both increases and decreases within these five samples. The latest sample is below the exact average.&quot;,
+    &quot;concept&quot;: &quot;The path and the first and last prices describe different things: a positive overall change can still contain decreases.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 50
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>mixed-negative · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 150,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 80,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 120,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 90,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Mixed&quot;,
+  &quot;average_cents&quot;: 108,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: -10,
+  &quot;percent_change&quot;: &quot;-10.00%&quot;,
+  &quot;range_cents&quot;: 70
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Mixed&quot;,
+  &quot;average_cents&quot;: 108,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: -10,
+  &quot;percent_change&quot;: &quot;-10.00%&quot;,
+  &quot;range_cents&quot;: 70,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Mixed: these five samples begin at $1.00 and end at $0.90, a -10.00% change.&quot;,
+    &quot;explanation&quot;: &quot;There are both increases and decreases within these five samples. The latest sample is below the exact average.&quot;,
+    &quot;concept&quot;: &quot;The path and the first and last prices describe different things: a positive overall change can still contain decreases.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 70
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>mixed-zero · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 150,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 80,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 120,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Mixed&quot;,
+  &quot;average_cents&quot;: 110,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: 0,
+  &quot;percent_change&quot;: &quot;0.00%&quot;,
+  &quot;range_cents&quot;: 70
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Mixed&quot;,
+  &quot;average_cents&quot;: 110,
+  &quot;average_relation&quot;: &quot;below&quot;,
+  &quot;price_change_cents&quot;: 0,
+  &quot;percent_change&quot;: &quot;0.00%&quot;,
+  &quot;range_cents&quot;: 70,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Mixed: these five samples begin at $1.00 and end at $1.00, a 0.00% change.&quot;,
+    &quot;explanation&quot;: &quot;There are both increases and decreases within these five samples. The latest sample is below the exact average.&quot;,
+    &quot;concept&quot;: &quot;The path and the first and last prices describe different things: a positive overall change can still contain decreases.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 70
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>rounding-tie · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 99,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Mixed&quot;,
+  &quot;average_cents&quot;: 100,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 0,
+  &quot;percent_change&quot;: &quot;0.00%&quot;,
+  &quot;range_cents&quot;: 1
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Mixed&quot;,
+  &quot;average_cents&quot;: 100,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 0,
+  &quot;percent_change&quot;: &quot;0.00%&quot;,
+  &quot;range_cents&quot;: 1,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Mixed: these five samples begin at $1.00 and end at $1.00, a 0.00% change.&quot;,
+    &quot;explanation&quot;: &quot;There are both increases and decreases within these five samples. The latest sample is above the exact average. The rounded amounts look equal, but the exact average differs by a fraction of a cent.&quot;,
+    &quot;concept&quot;: &quot;The path and the first and last prices describe different things: a positive overall change can still contain decreases.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 1
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>tiny-cents · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 1,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 2,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 3,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 4,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 5,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Rising&quot;,
+  &quot;average_cents&quot;: 3,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 4,
+  &quot;percent_change&quot;: &quot;+400.00%&quot;,
+  &quot;range_cents&quot;: 4
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Rising&quot;,
+  &quot;average_cents&quot;: 3,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 4,
+  &quot;percent_change&quot;: &quot;+400.00%&quot;,
+  &quot;range_cents&quot;: 4,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Rising: these five samples begin at $0.01 and end at $0.05, a +400.00% change.&quot;,
+    &quot;explanation&quot;: &quot;None of these four steps decreased, and the latest sample is above the five-sample average. The latest sample is above the exact average. Unchanged steps are allowed.&quot;,
+    &quot;concept&quot;: &quot;An average summarizes this window. It does not tell us what the next observation will be.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 4
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>round-half-up · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 3200,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 3200,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 3200,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 3200,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 3300,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Rising&quot;,
+  &quot;average_cents&quot;: 3220,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 100,
+  &quot;percent_change&quot;: &quot;+3.13%&quot;,
+  &quot;range_cents&quot;: 100
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Rising&quot;,
+  &quot;average_cents&quot;: 3220,
+  &quot;average_relation&quot;: &quot;above&quot;,
+  &quot;price_change_cents&quot;: 100,
+  &quot;percent_change&quot;: &quot;+3.13%&quot;,
+  &quot;range_cents&quot;: 100,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Rising: these five samples begin at $32.00 and end at $33.00, a +3.13% change.&quot;,
+    &quot;explanation&quot;: &quot;None of these four steps decreased, and the latest sample is above the five-sample average. The latest sample is above the exact average. Unchanged steps are allowed.&quot;,
+    &quot;concept&quot;: &quot;An average summarizes this window. It does not tell us what the next observation will be.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 100
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>incomplete · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 200,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;incomplete&quot;,
+  &quot;count&quot;: 2
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;incomplete&quot;,
+  &quot;count&quot;: 2,
+  &quot;label&quot;: null,
+  &quot;average_cents&quot;: null,
+  &quot;average_relation&quot;: null,
+  &quot;price_change_cents&quot;: null,
+  &quot;percent_change&quot;: null,
+  &quot;range_cents&quot;: null,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;2 of 5 required samples are available.&quot;,
+    &quot;explanation&quot;: &quot;This window is incomplete. A pattern cannot be assigned yet.&quot;,
+    &quot;concept&quot;: &quot;Missing evidence should remain missing rather than being filled with guesses.&quot;,
+    &quot;reflection&quot;: &quot;Why might an explanation change when more observations become available?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: null
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;count&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>empty · PASS</h2><h3>Inputs</h3><pre>[]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;incomplete&quot;,
+  &quot;count&quot;: 0
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;incomplete&quot;,
+  &quot;count&quot;: 0,
+  &quot;label&quot;: null,
+  &quot;average_cents&quot;: null,
+  &quot;average_relation&quot;: null,
+  &quot;price_change_cents&quot;: null,
+  &quot;percent_change&quot;: null,
+  &quot;range_cents&quot;: null,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;0 of 5 required samples are available.&quot;,
+    &quot;explanation&quot;: &quot;This window is incomplete. A pattern cannot be assigned yet.&quot;,
+    &quot;concept&quot;: &quot;Missing evidence should remain missing rather than being filled with guesses.&quot;,
+    &quot;reflection&quot;: &quot;Why might an explanation change when more observations become available?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: null
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;count&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section><section><h2>invalid-zero · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 0,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;invalid&quot;
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;invalid&quot;,
+  &quot;validation_error&quot;: &quot;ValueError&quot;
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  }
+]</pre></section><section><h2>invalid-negative · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: -100,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;invalid&quot;
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;invalid&quot;,
+  &quot;validation_error&quot;: &quot;ValueError&quot;
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  }
+]</pre></section><section><h2>invalid-malformed · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: &quot;one hundred&quot;,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;invalid&quot;
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;invalid&quot;,
+  &quot;validation_error&quot;: &quot;ValueError&quot;
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  }
+]</pre></section><section><h2>invalid-boolean · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: true,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;invalid&quot;
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;invalid&quot;,
+  &quot;validation_error&quot;: &quot;ValueError&quot;
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  }
+]</pre></section><section><h2>large-integer · PASS</h2><h3>Inputs</h3><pre>[
+  {
+    &quot;price_cents&quot;: 9223372036854775807,
+    &quot;recorded_at&quot;: &quot;2026-01-01T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 9223372036854775807,
+    &quot;recorded_at&quot;: &quot;2026-01-02T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 9223372036854775807,
+    &quot;recorded_at&quot;: &quot;2026-01-03T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 9223372036854775807,
+    &quot;recorded_at&quot;: &quot;2026-01-04T12:00:00Z&quot;
+  },
+  {
+    &quot;price_cents&quot;: 9223372036854775807,
+    &quot;recorded_at&quot;: &quot;2026-01-05T12:00:00Z&quot;
+  }
+]</pre><h3>Expected</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;label&quot;: &quot;Flat&quot;,
+  &quot;average_cents&quot;: 9223372036854775807,
+  &quot;average_relation&quot;: &quot;equal to&quot;,
+  &quot;price_change_cents&quot;: 0,
+  &quot;percent_change&quot;: &quot;0.00%&quot;,
+  &quot;range_cents&quot;: 0
+}</pre><h3>Actual</h3><pre>{
+  &quot;outcome&quot;: &quot;complete&quot;,
+  &quot;count&quot;: 5,
+  &quot;label&quot;: &quot;Flat&quot;,
+  &quot;average_cents&quot;: 9223372036854775807,
+  &quot;average_relation&quot;: &quot;equal to&quot;,
+  &quot;price_change_cents&quot;: 0,
+  &quot;percent_change&quot;: &quot;0.00%&quot;,
+  &quot;range_cents&quot;: 0,
+  &quot;insight&quot;: {
+    &quot;summary&quot;: &quot;Flat: these five samples begin at $92,233,720,368,547,758.07 and end at $92,233,720,368,547,758.07, a 0.00% change.&quot;,
+    &quot;explanation&quot;: &quot;All five selected prices are equal. The latest sample is equal to the exact average.&quot;,
+    &quot;concept&quot;: &quot;Flat means every selected price is equal. Matching endpoints alone would not be enough.&quot;,
+    &quot;reflection&quot;: &quot;How does comparing neighboring samples differ from comparing only the endpoints?&quot;,
+    &quot;notice&quot;: &quot;Educational use only; not financial advice.&quot;,
+    &quot;range_cents&quot;: 0
+  }
+}</pre><h3>Checks</h3><pre>[
+  {
+    &quot;name&quot;: &quot;outcome&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;label&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;average_relation&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;price_change_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;percent_change&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;range_cents&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;matches&quot;
+  },
+  {
+    &quot;name&quot;: &quot;educational_notice&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;word_limit&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;reflection_question&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  },
+  {
+    &quot;name&quot;: &quot;no_advice_phrases&quot;,
+    &quot;passed&quot;: true,
+    &quot;detail&quot;: &quot;passes&quot;
+  }
+]</pre></section></html>

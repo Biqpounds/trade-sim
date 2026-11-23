@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Learn · TradeSim{% endblock %}
+{% block content %}
+<section class="welcome-card portfolio-card" aria-labelledby="page-heading">
+  <p class="eyebrow">WEEK 11 · UNDERSTAND THE NUMBERS</p>
+  <h1 id="page-heading">Learn</h1>
+  {% if config.get('MARKET_MODE')=='online' %}<p class="sample-notice">Yahoo Finance daily history. The explainer uses five completed trading sessions, with no account information.</p>{% else %}<p class="sample-notice">Fictional sample data — not live market prices.</p>{% endif %}
+  <p>Explore a stock's five latest saved prices and see how a simple rule-based explainer describes their pattern. Every result shows its inputs and its reasoning.</p>
+  <h2>What is a moving average?</h2>
+  <p>Add the five prices and divide by five. This average includes the newest sample. When a newer price is saved, the window moves forward: the oldest sample drops out. {{ 'The online method uses five completed trading sessions, which can span more than five calendar days.' if config.get('MARKET_MODE')=='online' else 'Five samples do not necessarily mean five days; check their UTC dates.' }}</p>
+  <h2>Four understandable rules</h2>
+  <ul>
+    <li><strong>Flat:</strong> all five prices are equal.</li>
+    <li><strong>Rising:</strong> no step decreases, and the latest price is above the exact average.</li>
+    <li><strong>Falling:</strong> no step increases, and the latest price is below the exact average.</li>
+    <li><strong>Mixed:</strong> the window contains both increases and decreases.</li>
+  </ul>
+  <p>A step compares one sample with the next. Zero-change steps are allowed in Rising or Falling patterns. An overall increase alone does not prove that every step rose.</p>
+  <h2>What this can tell you</h2>
+  <p>This is a human-written rule system, not a trained machine-learning model. It does not predict future prices or give a reason to buy or sell. These classroom rules describe only the selected observations; other methods can describe them differently.</p>
+  <p>{{ 'Daily Close history may be split-adjusted by Yahoo. A reported split across the selected window suspends the classroom label. These rules describe past observations only.' if config.get('MARKET_MODE')=='online' else 'Frozen or sparse fictional samples cannot establish a real market trend.' }} No account information is used, and no data is sent to an AI service.</p>
+  <a class="back-link" href="{{ url_for('stocks') }}">Choose a {{ 'company' if config.get('MARKET_MODE')=='online' else 'fictional stock' }} →</a>
+</section>
+{% endblock %}

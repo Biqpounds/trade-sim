@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Transaction History · TradeSim{% endblock %}
+{% block content %}
+<section class="welcome-card portfolio-card" aria-labelledby="page-heading">
+  <p class="eyebrow">YOUR PRACTICE RECORD</p>
+  <h1 id="page-heading">Transaction History</h1>
+  <p>Private history for <strong>{{ account_name }}</strong>.</p>
+  <p class="field-help">Execution prices are saved when a simulated trade succeeds. Later prices do not rewrite this record. Trade times are UTC.</p>
+  <form class="filter-form" method="get">
+    <div class="form-field"><label for="side">Trade type</label><select name="side" id="side"><option value="">All trades</option>{% for side in ['BUY','SELL'] %}<option value="{{ side }}"{% if history.side == side %} selected{% endif %}>{{ side }}</option>{% endfor %}</select></div>
+    <div class="form-field"><label for="symbol">Symbol (optional)</label><input name="symbol" id="symbol" value="{{ history.symbol }}" placeholder="ACME" maxlength="10" /></div>
+    <button class="primary-button" type="submit">Filter history</button>
+  </form>
+  <div class="stock-list">
+  {% for trade in history.trades %}
+    <article class="stock-card">
+      <h2>{{ trade.trade_type }} · {{ trade.symbol }}</h2>
+      <p class="field-help">{{ trade.created_at }} (UTC) · Trade #{{ trade.id }}</p>
+      <dl class="facts"><dt>Shares</dt><dd>{{ trade.shares }}</dd><dt>Execution price</dt><dd>{{ trade.price_cents|money }}</dd><dt>Total virtual {{ 'spent' if trade.trade_type == 'BUY' else 'received' }}</dt><dd>{{ trade.total_cents|money }}</dd>
+      {% if trade.trade_type == 'SELL' %}<dt>Allocated cost</dt><dd>{{ trade.allocated_cost|money if trade.allocated_cost is not none else 'Unavailable' }}</dd><dt>Realized result</dt><dd>{{ trade.realized|signed_money if trade.realized is not none else 'Unavailable' }}</dd>{% endif %}</dl>
+      {% if config.get('MARKET_MODE')=='online' %}<p class="field-help">Source: {{ trade.source }}{% if trade.quote_observed_at %}. Quote observation: {{ trade.quote_observed_at }}{% if trade.quote_kind=='minute' %} (UTC minute bar close){% else %} (trading date){% endif %}{% endif %}.</p>
+      {% if trade.trade_type=='SELL' %}<p>Realised result on allocated cost: <strong>{{ trade.realized_percent or 'Unavailable' }}</strong></p>{% else %}<p class="field-help">A purchase has no realised gain/loss. See Portfolio for the remaining shares' later result.</p>{% endif %}
+      {% if trade.cash_after_cents is not none %}<p>Cash after this trade: {{ trade.cash_after_cents|money }}</p>{% endif %}
+      <a class="back-link" href="{{ url_for('trade_receipt', transaction_id=trade.id) }}">View saved receipt →</a>
+      {% endif %}
+    </article>
+  {% else %}<p>No matching practice trades. Explore Stocks to begin or adjust your filters.</p>{% endfor %}
+  </div>
+  <div class="pagination"><p>Page {{ history.page }}</p>
+    {% if history.page > 1 %}<a class="back-link" href="{{ url_for('history', page=history.page-1, side=history.side, symbol=history.symbol) }}">Previous page</a>{% endif %}
+    {% if history.has_next %}<a class="back-link" href="{{ url_for('history', page=history.page+1, side=history.side, symbol=history.symbol) }}">Next page</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,1552 @@
+{
+  "method_version": "five-sample-rules-and-templates-v1",
+  "dataset_version": "classroom-cases-v1",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "rising",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 400,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 500,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Rising",
+        "average_cents": 300,
+        "average_relation": "above",
+        "price_change_cents": 400,
+        "percent_change": "+400.00%",
+        "range_cents": 400
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Rising",
+        "average_cents": 300,
+        "average_relation": "above",
+        "price_change_cents": 400,
+        "percent_change": "+400.00%",
+        "range_cents": 400,
+        "insight": {
+          "summary": "Rising: these five samples begin at $1.00 and end at $5.00, a +400.00% change.",
+          "explanation": "None of these four steps decreased, and the latest sample is above the five-sample average. The latest sample is above the exact average. Unchanged steps are allowed.",
+          "concept": "An average summarizes this window. It does not tell us what the next observation will be.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 400
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "falling",
+      "samples": [
+        {
+          "price_cents": 500,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 400,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Falling",
+        "average_cents": 300,
+        "average_relation": "below",
+        "price_change_cents": -400,
+        "percent_change": "-80.00%",
+        "range_cents": 400
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Falling",
+        "average_cents": 300,
+        "average_relation": "below",
+        "price_change_cents": -400,
+        "percent_change": "-80.00%",
+        "range_cents": 400,
+        "insight": {
+          "summary": "Falling: these five samples begin at $5.00 and end at $1.00, a -80.00% change.",
+          "explanation": "None of these four steps increased, and the latest sample is below the five-sample average. The latest sample is below the exact average. Unchanged steps are allowed.",
+          "concept": "An average summarizes this window. It does not tell us what the next observation will be.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 400
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "flat",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Flat",
+        "average_cents": 100,
+        "average_relation": "equal to",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 0
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Flat",
+        "average_cents": 100,
+        "average_relation": "equal to",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 0,
+        "insight": {
+          "summary": "Flat: these five samples begin at $1.00 and end at $1.00, a 0.00% change.",
+          "explanation": "All five selected prices are equal. The latest sample is equal to the exact average.",
+          "concept": "Flat means every selected price is equal. Matching endpoints alone would not be enough.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 0
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rising-pauses",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Rising",
+        "average_cents": 180,
+        "average_relation": "above",
+        "price_change_cents": 200,
+        "percent_change": "+200.00%",
+        "range_cents": 200
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Rising",
+        "average_cents": 180,
+        "average_relation": "above",
+        "price_change_cents": 200,
+        "percent_change": "+200.00%",
+        "range_cents": 200,
+        "insight": {
+          "summary": "Rising: these five samples begin at $1.00 and end at $3.00, a +200.00% change.",
+          "explanation": "None of these four steps decreased, and the latest sample is above the five-sample average. The latest sample is above the exact average. Unchanged steps are allowed.",
+          "concept": "An average summarizes this window. It does not tell us what the next observation will be.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 200
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "falling-pauses",
+      "samples": [
+        {
+          "price_cents": 500,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 500,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Falling",
+        "average_cents": 340,
+        "average_relation": "below",
+        "price_change_cents": -400,
+        "percent_change": "-80.00%",
+        "range_cents": 400
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Falling",
+        "average_cents": 340,
+        "average_relation": "below",
+        "price_change_cents": -400,
+        "percent_change": "-80.00%",
+        "range_cents": 400,
+        "insight": {
+          "summary": "Falling: these five samples begin at $5.00 and end at $1.00, a -80.00% change.",
+          "explanation": "None of these four steps increased, and the latest sample is below the five-sample average. The latest sample is below the exact average. Unchanged steps are allowed.",
+          "concept": "An average summarizes this window. It does not tell us what the next observation will be.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 400
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "mixed-positive",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 150,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 110,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 130,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 120,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Mixed",
+        "average_cents": 122,
+        "average_relation": "below",
+        "price_change_cents": 20,
+        "percent_change": "+20.00%",
+        "range_cents": 50
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Mixed",
+        "average_cents": 122,
+        "average_relation": "below",
+        "price_change_cents": 20,
+        "percent_change": "+20.00%",
+        "range_cents": 50,
+        "insight": {
+          "summary": "Mixed: these five samples begin at $1.00 and end at $1.20, a +20.00% change.",
+          "explanation": "There are both increases and decreases within these five samples. The latest sample is below the exact average.",
+          "concept": "The path and the first and last prices describe different things: a positive overall change can still contain decreases.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 50
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "mixed-negative",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 150,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 80,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 120,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 90,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Mixed",
+        "average_cents": 108,
+        "average_relation": "below",
+        "price_change_cents": -10,
+        "percent_change": "-10.00%",
+        "range_cents": 70
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Mixed",
+        "average_cents": 108,
+        "average_relation": "below",
+        "price_change_cents": -10,
+        "percent_change": "-10.00%",
+        "range_cents": 70,
+        "insight": {
+          "summary": "Mixed: these five samples begin at $1.00 and end at $0.90, a -10.00% change.",
+          "explanation": "There are both increases and decreases within these five samples. The latest sample is below the exact average.",
+          "concept": "The path and the first and last prices describe different things: a positive overall change can still contain decreases.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 70
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "mixed-zero",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 150,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 80,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 120,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Mixed",
+        "average_cents": 110,
+        "average_relation": "below",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 70
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Mixed",
+        "average_cents": 110,
+        "average_relation": "below",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 70,
+        "insight": {
+          "summary": "Mixed: these five samples begin at $1.00 and end at $1.00, a 0.00% change.",
+          "explanation": "There are both increases and decreases within these five samples. The latest sample is below the exact average.",
+          "concept": "The path and the first and last prices describe different things: a positive overall change can still contain decreases.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 70
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "rounding-tie",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 99,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Mixed",
+        "average_cents": 100,
+        "average_relation": "above",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 1
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Mixed",
+        "average_cents": 100,
+        "average_relation": "above",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 1,
+        "insight": {
+          "summary": "Mixed: these five samples begin at $1.00 and end at $1.00, a 0.00% change.",
+          "explanation": "There are both increases and decreases within these five samples. The latest sample is above the exact average. The rounded amounts look equal, but the exact average differs by a fraction of a cent.",
+          "concept": "The path and the first and last prices describe different things: a positive overall change can still contain decreases.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 1
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "tiny-cents",
+      "samples": [
+        {
+          "price_cents": 1,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 2,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 3,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 4,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 5,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Rising",
+        "average_cents": 3,
+        "average_relation": "above",
+        "price_change_cents": 4,
+        "percent_change": "+400.00%",
+        "range_cents": 4
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Rising",
+        "average_cents": 3,
+        "average_relation": "above",
+        "price_change_cents": 4,
+        "percent_change": "+400.00%",
+        "range_cents": 4,
+        "insight": {
+          "summary": "Rising: these five samples begin at $0.01 and end at $0.05, a +400.00% change.",
+          "explanation": "None of these four steps decreased, and the latest sample is above the five-sample average. The latest sample is above the exact average. Unchanged steps are allowed.",
+          "concept": "An average summarizes this window. It does not tell us what the next observation will be.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 4
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "round-half-up",
+      "samples": [
+        {
+          "price_cents": 3200,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 3200,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 3200,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 3200,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 3300,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Rising",
+        "average_cents": 3220,
+        "average_relation": "above",
+        "price_change_cents": 100,
+        "percent_change": "+3.13%",
+        "range_cents": 100
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Rising",
+        "average_cents": 3220,
+        "average_relation": "above",
+        "price_change_cents": 100,
+        "percent_change": "+3.13%",
+        "range_cents": 100,
+        "insight": {
+          "summary": "Rising: these five samples begin at $32.00 and end at $33.00, a +3.13% change.",
+          "explanation": "None of these four steps decreased, and the latest sample is above the five-sample average. The latest sample is above the exact average. Unchanged steps are allowed.",
+          "concept": "An average summarizes this window. It does not tell us what the next observation will be.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 100
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "incomplete",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "incomplete",
+        "count": 2
+      },
+      "actual": {
+        "outcome": "incomplete",
+        "count": 2,
+        "label": null,
+        "average_cents": null,
+        "average_relation": null,
+        "price_change_cents": null,
+        "percent_change": null,
+        "range_cents": null,
+        "insight": {
+          "summary": "2 of 5 required samples are available.",
+          "explanation": "This window is incomplete. A pattern cannot be assigned yet.",
+          "concept": "Missing evidence should remain missing rather than being filled with guesses.",
+          "reflection": "Why might an explanation change when more observations become available?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": null
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "count",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "empty",
+      "samples": [],
+      "expected": {
+        "outcome": "incomplete",
+        "count": 0
+      },
+      "actual": {
+        "outcome": "incomplete",
+        "count": 0,
+        "label": null,
+        "average_cents": null,
+        "average_relation": null,
+        "price_change_cents": null,
+        "percent_change": null,
+        "range_cents": null,
+        "insight": {
+          "summary": "0 of 5 required samples are available.",
+          "explanation": "This window is incomplete. A pattern cannot be assigned yet.",
+          "concept": "Missing evidence should remain missing rather than being filled with guesses.",
+          "reflection": "Why might an explanation change when more observations become available?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": null
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "count",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "invalid-zero",
+      "samples": [
+        {
+          "price_cents": 0,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "invalid"
+      },
+      "actual": {
+        "outcome": "invalid",
+        "validation_error": "ValueError"
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "invalid-negative",
+      "samples": [
+        {
+          "price_cents": -100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "invalid"
+      },
+      "actual": {
+        "outcome": "invalid",
+        "validation_error": "ValueError"
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "invalid-malformed",
+      "samples": [
+        {
+          "price_cents": "one hundred",
+          "recorded_at": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "invalid"
+      },
+      "actual": {
+        "outcome": "invalid",
+        "validation_error": "ValueError"
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "invalid-boolean",
+      "samples": [
+        {
+          "price_cents": true,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "invalid"
+      },
+      "actual": {
+        "outcome": "invalid",
+        "validation_error": "ValueError"
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "large-integer",
+      "samples": [
+        {
+          "price_cents": 9223372036854775807,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 9223372036854775807,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 9223372036854775807,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 9223372036854775807,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 9223372036854775807,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Flat",
+        "average_cents": 9223372036854775807,
+        "average_relation": "equal to",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 0
+      },
+      "actual": {
+        "outcome": "complete",
+        "count": 5,
+        "label": "Flat",
+        "average_cents": 9223372036854775807,
+        "average_relation": "equal to",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 0,
+        "insight": {
+          "summary": "Flat: these five samples begin at $92,233,720,368,547,758.07 and end at $92,233,720,368,547,758.07, a 0.00% change.",
+          "explanation": "All five selected prices are equal. The latest sample is equal to the exact average.",
+          "concept": "Flat means every selected price is equal. Matching endpoints alone would not be enough.",
+          "reflection": "How does comparing neighboring samples differ from comparing only the endpoints?",
+          "notice": "Educational use only; not financial advice.",
+          "range_cents": 0
+        }
+      },
+      "checks": [
+        {
+          "name": "outcome",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "label",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "average_relation",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "price_change_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "percent_change",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "range_cents",
+          "passed": true,
+          "detail": "matches"
+        },
+        {
+          "name": "educational_notice",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "word_limit",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "reflection_question",
+          "passed": true,
+          "detail": "passes"
+        },
+        {
+          "name": "no_advice_phrases",
+          "passed": true,
+          "detail": "passes"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

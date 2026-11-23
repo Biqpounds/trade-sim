@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeSim — 16-Week Project Plan &amp; Architecture</title>
+    <style>
+      :root {
+        --ink: #162033;
+        --muted: #586174;
+        --paper: #ffffff;
+        --canvas: #f4f7fb;
+        --line: #d9e0ea;
+        --navy: #102a43;
+        --blue: #1769aa;
+        --blue-soft: #e6f1fb;
+        --green: #087a4b;
+        --green-soft: #e5f6ee;
+        --gold: #8a5a00;
+        --gold-soft: #fff3d6;
+        --red: #af3030;
+        --red-soft: #fff0ef;
+        --purple: #6541a5;
+        --purple-soft: #f0ebfb;
+        --shadow: 0 12px 30px rgba(30, 52, 79, 0.08);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        margin: 0;
+      }
+
+      a { color: var(--blue); }
+
+      .hero {
+        background: linear-gradient(125deg, #0b1f33 0%, #123b60 64%, #1769aa 100%);
+        color: #fff;
+        padding: 64px 24px 58px;
+      }
+
+      .wrap { margin: 0 auto; max-width: 1140px; }
+
+      .hero-grid {
+        align-items: end;
+        display: grid;
+        gap: 32px;
+        grid-template-columns: minmax(0, 1.8fr) minmax(220px, 0.8fr);
+      }
+
+      .kicker {
+        color: #b8ddff;
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+        margin: 0 0 12px;
+      }
+
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { font-size: clamp(2.25rem, 6vw, 4.25rem); letter-spacing: -0.045em; line-height: 1.02; margin-bottom: 18px; }
+      h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -0.025em; margin-bottom: 10px; }
+      h3 { font-size: 1.05rem; margin-bottom: 7px; }
+      .lead { color: #dbeeff; font-size: 1.14rem; max-width: 750px; }
+
+      .hero-note {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .hero-note strong { display: block; font-size: 1.3rem; margin-bottom: 4px; }
+      .hero-note span { color: #dbeeff; font-size: 0.92rem; }
+
+      nav {
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 24px;
+      }
+      nav .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+      nav a { font-size: 0.88rem; font-weight: 700; text-decoration: none; }
+      nav a:hover { text-decoration: underline; }
+
+      main { padding: 42px 24px 64px; }
+      section { margin-bottom: 54px; scroll-margin-top: 24px; }
+      .section-intro { color: var(--muted); font-size: 1.02rem; max-width: 800px; }
+
+      .callout {
+        background: var(--blue-soft);
+        border-left: 4px solid var(--blue);
+        border-radius: 0 10px 10px 0;
+        margin: 20px 0;
+        padding: 16px 18px;
+      }
+
+      .grid { display: grid; gap: 18px; }
+      .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 20px;
+      }
+      .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+      .tag {
+        border-radius: 999px;
+        display: inline-block;
+        font-size: 0.73rem;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+        padding: 4px 9px;
+      }
+      .tag.blue { background: var(--blue-soft); color: var(--blue); }
+      .tag.green { background: var(--green-soft); color: var(--green); }
+      .tag.gold { background: var(--gold-soft); color: var(--gold); }
+      .tag.purple { background: var(--purple-soft); color: var(--purple); }
+      .tag.red { background: var(--red-soft); color: var(--red); }
+
+      .architecture {
+        background: #edf4f9;
+        border: 1px solid #cadbe9;
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .arch-row { align-items: stretch; display: flex; gap: 12px; justify-content: center; }
+      .arch-arrow {
+        align-items: center;
+        color: var(--blue);
+        display: flex;
+        font-size: 1.7rem;
+        font-weight: bold;
+      }
+      .arch-box {
+        background: #fff;
+        border: 2px solid #7daed3;
+        border-radius: 12px;
+        flex: 1;
+        max-width: 290px;
+        min-width: 0;
+        padding: 16px;
+        text-align: center;
+      }
+      .arch-box strong { display: block; font-size: 1.03rem; }
+      .arch-box small { color: var(--muted); display: block; margin-top: 5px; }
+      .arch-services { margin: 14px auto; max-width: 820px; }
+      .arch-services .arch-box { border-color: #79bca2; max-width: none; }
+      .service-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+      .service-list span { background: var(--green-soft); border-radius: 999px; color: #135d43; font-size: 0.8rem; font-weight: 650; padding: 5px 10px; }
+      .arch-caption { color: var(--muted); font-size: 0.88rem; margin: 17px 0 0; text-align: center; }
+
+      .flow { counter-reset: flow; list-style: none; margin: 0; padding: 0; }
+      .flow li { align-items: start; border-left: 2px solid #93bfe1; display: grid; gap: 12px; grid-template-columns: 34px 1fr; padding: 0 0 18px 18px; }
+      .flow li::before { background: var(--blue); border-radius: 50%; color: white; content: counter(flow); counter-increment: flow; display: grid; font-size: 0.82rem; font-weight: 700; height: 28px; margin-left: -33px; place-items: center; width: 28px; }
+      .flow li:last-child { border-left-color: transparent; padding-bottom: 0; }
+
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border-bottom: 1px solid var(--line); padding: 12px 10px; text-align: left; vertical-align: top; }
+      th { background: #f7f9fc; color: #344055; font-size: 0.82rem; letter-spacing: 0.025em; }
+      tr:last-child td { border-bottom: 0; }
+      .table-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow-x: auto; }
+
+      details {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 0 18px;
+      }
+      summary { cursor: pointer; font-weight: 750; padding: 16px 0; }
+      details[open] summary { border-bottom: 1px solid var(--line); }
+      .week-content { padding: 15px 0 18px; }
+      .week-content p { margin-bottom: 10px; }
+      .week-content ul { margin: 8px 0 0; padding-left: 21px; }
+      .week-content li { margin-bottom: 5px; }
+
+      .codeish { background: #f3f5f8; border-radius: 6px; color: #26384a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.87em; padding: 2px 5px; }
+      .checklist { list-style: none; margin: 0; padding: 0; }
+      .checklist li { margin: 9px 0; padding-left: 26px; position: relative; }
+      .checklist li::before { color: var(--green); content: "✓"; font-size: 1.15rem; font-weight: 800; left: 0; position: absolute; top: -1px; }
+
+      .footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; padding: 26px 0 0; }
+
+      @media (max-width: 760px) {
+        .hero { padding-top: 46px; }
+        .hero-grid, .grid.two, .grid.three { grid-template-columns: 1fr; }
+        .arch-row { align-items: center; flex-direction: column; }
+        .arch-arrow { transform: rotate(90deg); }
+        .arch-box { max-width: none; width: 100%; }
+        th, td { min-width: 150px; }
+      }
+      @media print {
+        body { background: white; font-size: 10pt; }
+        .hero { padding: 28px; }
+        nav { display: none; }
+        main { padding: 26px; }
+        section { break-inside: avoid; margin-bottom: 28px; }
+        .card, .table-wrap, details { box-shadow: none; }
+        details { padding-bottom: 12px; }
+        details:not([open]) .week-content { display: block; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">AI PROGRAMMING CLASS · 16-WEEK BUILD</p>
+          <h1>TradeSim project plan</h1>
+          <p class="lead">A beginner-friendly virtual stock-trading platform that teaches programming, databases, web development, and responsible AI. It uses only simulated money and never submits a real trade.</p>
+        </div>
+        <aside class="hero-note" aria-label="Project boundaries">
+          <strong>Practice only</strong>
+          <span>Fake cash · simulated orders · educational market explanations · no financial advice</span>
+        </aside>
+      </div>
+    </header>
+
+    <nav aria-label="Page contents">
+      <div class="wrap">
+        <a href="#vision">Vision</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#data">Data model</a>
+        <a href="#flows">Key flows</a>
+        <a href="#roadmap">16-week plan</a>
+        <a href="#ai">AI plan</a>
+        <a href="#testing">Testing &amp; demo</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <section id="vision">
+        <p class="kicker" style="color: var(--blue)">01 · PROJECT DEFINITION</p>
+        <h2>What TradeSim will do</h2>
+        <p class="section-intro">A student can create an account, receive virtual starting cash, explore delayed/sample stock prices, simulate buys and sells, understand their portfolio, view their history, and compare results on a leaderboard. The AI feature turns simple measured trends into plain-language learning notes.</p>
+        <div class="grid three">
+          <article class="card">
+            <span class="tag blue">CORE EXPERIENCE</span>
+            <h3>Virtual investing</h3>
+            <p>Users practice decisions with a fixed pretend balance, without broker access, deposits, or withdrawals.</p>
+          </article>
+          <article class="card">
+            <span class="tag green">LEARNING</span>
+            <h3>Clear explanations</h3>
+            <p>The app explains price changes, moving averages, gains, losses, and risk in age-appropriate plain language.</p>
+          </article>
+          <article class="card">
+            <span class="tag purple">CLASS PROJECT</span>
+            <h3>Easy to defend</h3>
+            <p>Every feature is small enough to demonstrate, test, and explain during the final presentation.</p>
+          </article>
+        </div>
+        <div class="callout"><strong>Scope rule:</strong> start with a small set of sample symbols and data that the project owns. A real market-data API is an optional later enhancement, not a prerequisite for a complete class project.</div>
+      </section>
+
+      <section id="architecture">
+        <p class="kicker" style="color: var(--blue)">02 · SYSTEM ARCHITECTURE</p>
+        <h2>How the pieces fit together</h2>
+        <p class="section-intro">TradeSim is a three-layer web app. Keeping the page, business rules, and stored data separate makes the code easier to read, test, and improve.</p>
+        <div class="architecture" role="img" aria-label="Architecture diagram showing a browser connected to a Flask web application, which uses service modules and a SQLite database. Sample quote data feeds a market data service; an insight engine reads quote and portfolio data to create educational explanations.">
+          <div class="arch-row">
+            <div class="arch-box">
+              <strong>Browser</strong>
+              <small>HTML templates · CSS · small JavaScript enhancements</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">↔</div>
+            <div class="arch-box">
+              <strong>Flask web app</strong>
+              <small>Routes receive requests and return pages</small>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true" style="justify-content: center; transform: rotate(90deg); margin: 5px 0;">↔</div>
+          <div class="arch-services">
+            <div class="arch-box">
+              <strong>Service layer: the project rules</strong>
+              <div class="service-list" aria-label="Service modules">
+                <span>Authentication service</span>
+                <span>Trading service</span>
+                <span>Portfolio calculator</span>
+                <span>Market data service</span>
+                <span>Insight engine</span>
+              </div>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true" style="justify-content: center; transform: rotate(90deg); margin: 5px 0;">↔</div>
+          <div class="arch-row">
+            <div class="arch-box">
+              <strong>SQLite database</strong>
+              <small>Users · holdings · transactions · quotes · insight logs</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">↔</div>
+            <div class="arch-box">
+              <strong>Controlled market data</strong>
+              <small>CSV/JSON sample data first; delayed API data only if added later</small>
+            </div>
+          </div>
+          <p class="arch-caption">The browser never edits the database directly. It sends a request to Flask; Flask validates the request, applies rules, then reads or writes database records.</p>
+        </div>
+
+        <div class="grid two" style="margin-top: 18px;">
+          <article class="card">
+            <span class="tag blue">PRESENTATION EXPLANATION</span>
+            <h3>Routes and templates</h3>
+            <p>A route is a Python function connected to a URL, such as <span class="codeish">/portfolio</span>. The route asks services for data, then passes that data to an HTML template for display.</p>
+          </article>
+          <article class="card">
+            <span class="tag green">PRESENTATION EXPLANATION</span>
+            <h3>Services and database</h3>
+            <p>Services hold the rules: “does the user have enough cash?” or “what is the portfolio value?” SQLite keeps records after the server stops and starts again.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="data">
+        <p class="kicker" style="color: var(--blue)">03 · DATA DESIGN</p>
+        <h2>Database plan</h2>
+        <p class="section-intro">The database will use simple related tables. A primary key identifies each row; foreign keys show which user or stock a record belongs to.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Table</th><th>Purpose</th><th>Important fields</th><th>Relationship</th></tr></thead>
+            <tbody>
+              <tr><td><strong>users</strong></td><td>Stores account identity and simulated available cash.</td><td>id, username, password_hash, cash_balance, created_at</td><td>One user has many transactions and holdings.</td></tr>
+              <tr><td><strong>stocks</strong></td><td>Defines allowed practice symbols.</td><td>symbol, company_name, sector</td><td>One stock has many quotes and transactions.</td></tr>
+              <tr><td><strong>stock_quotes</strong></td><td>Stores controlled price snapshots.</td><td>id, symbol, price, recorded_at</td><td>Used for trade prices and trend calculations.</td></tr>
+              <tr><td><strong>holdings</strong></td><td>Quick view of shares currently owned.</td><td>id, user_id, symbol, shares, average_cost</td><td>One row per user + stock pair.</td></tr>
+              <tr><td><strong>transactions</strong></td><td>Permanent audit trail of virtual buys and sells.</td><td>id, user_id, symbol, trade_type, shares, price, total, created_at</td><td>References a user and stock.</td></tr>
+              <tr><td><strong>insight_logs</strong> <span class="tag gold">OPTIONAL</span></td><td>Records generated educational explanations.</td><td>id, user_id, symbol, input_summary, insight_text, created_at</td><td>Makes AI output traceable for discussion.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid two" style="margin-top: 18px;">
+          <article class="card"><h3>Why both holdings and transactions?</h3><p><strong>Transactions</strong> are the source-of-truth history. <strong>Holdings</strong> are a convenient current snapshot. Updating both inside one database transaction prevents them from disagreeing.</p></article>
+          <article class="card"><h3>Key calculation</h3><p><span class="codeish">portfolio value = cash balance + sum(shares × latest price)</span>. Profit/loss compares the current value against total money put into the portfolio.</p></article>
+        </div>
+      </section>
+
+      <section id="flows">
+        <p class="kicker" style="color: var(--blue)">04 · IMPORTANT USER FLOWS</p>
+        <h2>What happens when a user buys a stock?</h2>
+        <div class="grid two">
+          <article class="card">
+            <ol class="flow">
+              <li><div><strong>User submits a buy form.</strong><br />They choose an allowed symbol and a positive whole number of shares.</div></li>
+              <li><div><strong>Flask checks the request.</strong><br />The app confirms the user is signed in, the symbol exists, and the quantity is valid.</div></li>
+              <li><div><strong>Trading service calculates cost.</strong><br />It reads the latest controlled quote and calculates <span class="codeish">shares × price</span>.</div></li>
+              <li><div><strong>Business rule is enforced.</strong><br />If virtual cash is too low, the app shows an error and changes nothing.</div></li>
+              <li><div><strong>Database updates atomically.</strong><br />Cash decreases, holdings update, and a transaction-history row is inserted together.</div></li>
+              <li><div><strong>User sees confirmation.</strong><br />The portfolio page shows the new balance, shares, and simulated order record.</div></li>
+            </ol>
+          </article>
+          <article class="card">
+            <span class="tag red">RULES THAT PROTECT DATA</span>
+            <h3>Trade validation checklist</h3>
+            <ul class="checklist">
+              <li>A guest cannot submit a trade.</li>
+              <li>Only symbols in the <span class="codeish">stocks</span> table are accepted.</li>
+              <li>Shares must be a positive integer.</li>
+              <li>A buy cannot cost more than virtual cash.</li>
+              <li>A sell cannot exceed shares owned.</li>
+              <li>Every completed action creates a history record.</li>
+              <li>No endpoint connects to a broker, payment system, or real-money account.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="roadmap">
+        <p class="kicker" style="color: var(--blue)">05 · BUILD ROADMAP</p>
+        <h2>16 weekly milestones</h2>
+        <p class="section-intro">Each week ends with a small working checkpoint. Do not move on until the listed test works and you can explain the main idea in your own words.</p>
+
+        <details open>
+          <summary>Week 1 — App foundation <span class="tag green">COMPLETE</span></summary>
+          <div class="week-content"><p><strong>Build:</strong> Flask project shell, welcome route, HTML template, CSS, virtual environment.</p><p><strong>Why:</strong> establishes how a browser reaches Python code.</p><p><strong>How it works:</strong> <span class="codeish">@app.route("/")</span> maps the homepage URL to <span class="codeish">home()</span>, which renders an HTML template.</p><p><strong>Concepts:</strong> functions, routes, templates, CSS, dependencies.</p><ul><li><strong>Build task:</strong> change the welcome message and one CSS color.</li><li><strong>Test:</strong> visit <span class="codeish">http://127.0.0.1:5000</span>; the page must load without an error.</li><li><strong>Say in presentation:</strong> “Flask connects a URL to Python, and the template creates the page the user sees.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 2 — Reusable layout and navigation</summary>
+          <div class="week-content"><p><strong>Build:</strong> a shared base template, navigation bar, footer, and placeholder pages for Home, Stocks, Portfolio, History, Leaderboard, and Learn.</p><p><strong>Why:</strong> navigation gives the project structure before data features arrive.</p><p><strong>How it works:</strong> child templates extend <span class="codeish">base.html</span>; one shared navigation menu stays consistent across pages.</p><p><strong>Concepts:</strong> HTML semantics, template inheritance, URLs, user stories.</p><ul><li><strong>Build task:</strong> add one route and template for each placeholder page.</li><li><strong>Test:</strong> click every navigation link; each should load the correct page and keep the same navigation.</li><li><strong>Say in presentation:</strong> “Template inheritance lets one layout be reused instead of copied.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 3 — SQLite database and schema</summary>
+          <div class="week-content"><p><strong>Build:</strong> database setup script and the <span class="codeish">users</span>, <span class="codeish">stocks</span>, <span class="codeish">stock_quotes</span>, <span class="codeish">holdings</span>, and <span class="codeish">transactions</span> tables.</p><p><strong>Why:</strong> information must survive after the server restarts.</p><p><strong>How it works:</strong> SQL <span class="codeish">CREATE TABLE</span> statements define columns, primary keys, and relationships; Python opens a connection and runs queries.</p><p><strong>Concepts:</strong> schemas, rows, primary keys, foreign keys, CRUD.</p><ul><li><strong>Build task:</strong> seed three practice stocks such as ACME, BRAVO, and CEDAR.</li><li><strong>Test:</strong> run a query that lists all seed stocks, stop the app, and confirm the data remains.</li><li><strong>Say in presentation:</strong> “SQLite is a real relational database stored in one project file.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 4 — Accounts and secure login</summary>
+          <div class="week-content"><p><strong>Build:</strong> registration, login, logout, password hashing, session handling, and friendly validation messages.</p><p><strong>Why:</strong> portfolios must belong to individual users.</p><p><strong>How it works:</strong> the app stores a hash rather than the original password; a signed session stores the logged-in user ID after verification.</p><p><strong>Concepts:</strong> forms, POST requests, hashes, sessions, validation.</p><ul><li><strong>Build task:</strong> begin each new account with a named virtual balance, for example $10,000.</li><li><strong>Test:</strong> create two accounts; verify each can log in and cannot see the other’s private portfolio.</li><li><strong>Say in presentation:</strong> “Passwords are transformed into hashes, so the database does not keep readable passwords.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 5 — Portfolio model and virtual cash</summary>
+          <div class="week-content"><p><strong>Build:</strong> a portfolio page that displays current cash, an empty-state message, and holdings data structure.</p><p><strong>Why:</strong> this defines the numbers trading will change.</p><p><strong>How it works:</strong> a Python helper reads a user’s balance and holdings, then passes a simple dictionary/list to the template.</p><p><strong>Concepts:</strong> lists, dictionaries, SQL joins, formatting money values.</p><ul><li><strong>Build task:</strong> display a signed-in user’s starting virtual cash.</li><li><strong>Test:</strong> sign in as two users and verify the displayed cash comes from the correct database row.</li><li><strong>Say in presentation:</strong> “The portfolio is a view of database data, not text typed into the page.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 6 — Controlled stock quotes</summary>
+          <div class="week-content"><p><strong>Build:</strong> stocks page showing sample price data and a quote lookup function.</p><p><strong>Why:</strong> buying and selling need a known price; controlled data makes testing predictable.</p><p><strong>How it works:</strong> seed data or a small CSV/JSON file produces quote records. A service selects the newest quote for a symbol.</p><p><strong>Concepts:</strong> files/JSON, parsing, functions, exceptions, timestamps.</p><ul><li><strong>Build task:</strong> create five symbols with at least five historical prices each.</li><li><strong>Test:</strong> request a known symbol and an unknown symbol; show the quote or a clear error page.</li><li><strong>Say in presentation:</strong> “We control the data first so every calculation can be reproduced.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 7 — Simulated buy orders</summary>
+          <div class="week-content"><p><strong>Build:</strong> buy form, cost calculator, cash deduction, holding creation/update, and transaction record.</p><p><strong>Why:</strong> this is the first complete use of the app’s business rules.</p><p><strong>How it works:</strong> validation happens before the database update. One database transaction changes balance, holdings, and history as a single all-or-nothing operation.</p><p><strong>Concepts:</strong> form data, type conversion, conditionals, database transactions.</p><ul><li><strong>Build task:</strong> allow a user to buy 1–100 shares of a listed symbol.</li><li><strong>Test:</strong> buy valid shares; then try buying more than available cash and confirm no values change.</li><li><strong>Say in presentation:</strong> “Atomic updates prevent a trade from partially completing.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 8 — Simulated selling and transaction history</summary>
+          <div class="week-content"><p><strong>Build:</strong> sell form, share validation, cash increase, average-cost display, realized gain/loss, and history page.</p><p><strong>Why:</strong> users need to close a practice position and see what happened.</p><p><strong>How it works:</strong> the service checks owned shares, writes a SELL transaction, then decreases the matching holding. Realized P/L is calculated from sale proceeds minus cost basis.</p><p><strong>Concepts:</strong> subtraction, cost basis, immutable audit records, filtering.</p><ul><li><strong>Build task:</strong> add a date and buy/sell filter to history.</li><li><strong>Test:</strong> sell some owned shares, then attempt to sell too many; the second request must fail safely.</li><li><strong>Say in presentation:</strong> “Transaction history is an audit trail; we add records instead of rewriting the past.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 9 — Portfolio dashboard and profit/loss</summary>
+          <div class="week-content"><p><strong>Build:</strong> current holdings table, market value, total account value, unrealized P/L, and one simple chart.</p><p><strong>Why:</strong> raw transactions are hard to understand without a summary.</p><p><strong>How it works:</strong> the calculator multiplies shares by the latest price and compares it with the holding’s average cost.</p><p><strong>Concepts:</strong> aggregation, loops, percentages, chart data, responsive layouts.</p><ul><li><strong>Build task:</strong> add columns for shares, average cost, latest price, market value, and P/L.</li><li><strong>Test:</strong> calculate one holding by hand and confirm the dashboard matches.</li><li><strong>Say in presentation:</strong> “Unrealized P/L changes with the latest price; it is not final until a sell occurs.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 10 — Leaderboard</summary>
+          <div class="week-content"><p><strong>Build:</strong> opt-in display names and a ranking based on total simulated account value.</p><p><strong>Why:</strong> friendly competition makes the simulator more engaging.</p><p><strong>How it works:</strong> a query or Python calculation gets each user’s cash plus holdings value, then sorts from highest to lowest.</p><p><strong>Concepts:</strong> sorting, ranking, SQL aggregation, privacy decisions.</p><ul><li><strong>Build task:</strong> show only a display name and rank, never email or password information.</li><li><strong>Test:</strong> give sample accounts different portfolios and verify ties/ranks have a stated rule.</li><li><strong>Say in presentation:</strong> “The leaderboard exposes only intentionally public, low-risk information.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 11 — Explainable trend analysis</summary>
+          <div class="week-content"><p><strong>Build:</strong> a rule-based trend explainer using recent prices and a small moving average.</p><p><strong>Why:</strong> it introduces AI-style analysis in a transparent way before using any language model.</p><p><strong>How it works:</strong> the engine compares the newest price, short moving average, and prior values; it labels the movement as rising, falling, or mixed using visible thresholds.</p><p><strong>Concepts:</strong> moving averages, thresholds, functions, explainability.</p><ul><li><strong>Build task:</strong> write a function that returns trend labels for five stored prices.</li><li><strong>Test:</strong> create rising, falling, and flat sample sequences; verify each gets the expected label.</li><li><strong>Say in presentation:</strong> “This is explainable AI: the rule and the numbers behind the result are visible.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 12 — Educational insight generator</summary>
+          <div class="week-content"><p><strong>Build:</strong> a “What does this mean?” panel that converts trend facts into short, educational language with a permanent non-advice notice.</p><p><strong>Why:</strong> users benefit from explanation, not just a number or a label.</p><p><strong>How it works:</strong> start with reusable sentence templates driven by the trend engine. If an approved AI API is later added, send only a controlled factual summary and enforce the same output rules.</p><p><strong>Concepts:</strong> prompt design, template generation, guardrails, structured input.</p><ul><li><strong>Build task:</strong> create three explanation templates: rising, falling, and mixed.</li><li><strong>Test:</strong> check every output includes no prediction, buy/sell command, or claim of guaranteed return.</li><li><strong>Say in presentation:</strong> “The feature educates about patterns; it does not recommend investments.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 13 — AI quality, limits, and transparency</summary>
+          <div class="week-content"><p><strong>Build:</strong> an evaluation set, insight log, limitations note, and “why this result?” display.</p><p><strong>Why:</strong> responsible AI needs evidence that it behaves as intended.</p><p><strong>How it works:</strong> predefined price scenarios become test cases. The app logs inputs and generated output so the presentation can show traceability.</p><p><strong>Concepts:</strong> evaluation, edge cases, bias/limitations, observability.</p><ul><li><strong>Build task:</strong> make a spreadsheet or JSON file with at least 10 test scenarios and expected trend labels.</li><li><strong>Test:</strong> run the insight engine against every scenario and count correct results.</li><li><strong>Say in presentation:</strong> “We test AI behavior with known examples instead of trusting it blindly.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 14 — Tests, security, and error handling</summary>
+          <div class="week-content"><p><strong>Build:</strong> automated tests for money rules, account isolation, buy/sell failures, trend rules, and custom error pages.</p><p><strong>Why:</strong> tests protect important behavior while later changes are made.</p><p><strong>How it works:</strong> a test creates a temporary database, calls app routes/services, and asserts the expected outcome without manual clicking.</p><p><strong>Concepts:</strong> unit tests, integration tests, assertions, input validation, threat modeling.</p><ul><li><strong>Build task:</strong> write at least one test for each trading validation rule.</li><li><strong>Test:</strong> run the test suite twice; it should pass consistently and never modify the real practice database.</li><li><strong>Say in presentation:</strong> “Tests prove the rules still work after code changes.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 15 — Usability, accessibility, and final polish</summary>
+          <div class="week-content"><p><strong>Build:</strong> readable forms, mobile layout, labels, color-independent P/L indicators, help text, seed/demo data, and setup instructions.</p><p><strong>Why:</strong> a complete feature is useful only if people can understand and operate it.</p><p><strong>How it works:</strong> semantic headings and form labels improve screen-reader support; CSS media queries adapt the layout to smaller screens.</p><p><strong>Concepts:</strong> accessibility, responsive design, user testing, documentation.</p><ul><li><strong>Build task:</strong> ask one classmate to complete a buy simulation without help and note where they get stuck.</li><li><strong>Test:</strong> use keyboard-only navigation and a narrow browser window to find layout problems.</li><li><strong>Say in presentation:</strong> “Accessibility improves the project for everyone, not only one group of users.”</li></ul></div>
+        </details>
+        <details>
+          <summary>Week 16 — Final presentation and demo</summary>
+          <div class="week-content"><p><strong>Build:</strong> a demo account, reset script, architecture slide, AI limitations slide, and rehearsed walkthrough.</p><p><strong>Why:</strong> the final evaluation should show both the product and your understanding of the system.</p><p><strong>How it works:</strong> a reset script returns demo data to a known state so every presentation starts reliably.</p><p><strong>Concepts:</strong> software communication, architecture, trade-offs, reflection.</p><ul><li><strong>Build task:</strong> rehearse a 4–6 minute path: register/login → view quotes → buy → portfolio → history → trend explanation → leaderboard.</li><li><strong>Test:</strong> run the full demo from a fresh database, including one intentional invalid trade.</li><li><strong>Say in presentation:</strong> “I can explain the user interface, Flask routes, database tables, trading rules, tests, and AI safety limits.”</li></ul></div>
+        </details>
+      </section>
+
+      <section id="ai">
+        <p class="kicker" style="color: var(--blue)">06 · RESPONSIBLE AI PLAN</p>
+        <h2>Educational, explainable, and safely bounded</h2>
+        <div class="grid three">
+          <article class="card"><span class="tag purple">INPUT</span><h3>Facts only</h3><p>Use stored price values, moving averages, and portfolio numbers. Do not use personal financial details, broker data, or payment information.</p></article>
+          <article class="card"><span class="tag purple">REASONING</span><h3>Rules first</h3><p>Start with deterministic conditions a student can explain. Any later language model only rewrites the measured result into easy language.</p></article>
+          <article class="card"><span class="tag purple">OUTPUT</span><h3>Learning note</h3><p>State what changed, name the evidence, describe a limitation, and include “not financial advice.” Never predict, command, or promise.</p></article>
+        </div>
+        <div class="callout"><strong>Safe wording example:</strong> “The five-snapshot average is higher than the earlier average, which describes a recent upward pattern in this sample. Short data windows can change quickly, and this is an educational observation—not financial advice.”</div>
+      </section>
+
+      <section id="testing">
+        <p class="kicker" style="color: var(--blue)">07 · DEFINITION OF DONE</p>
+        <h2>Completion checklist</h2>
+        <div class="grid two">
+          <article class="card">
+            <h3>Product evidence</h3>
+            <ul class="checklist">
+              <li>New accounts receive a documented virtual starting balance.</li>
+              <li>All simulated trades appear in transaction history.</li>
+              <li>Invalid buys and sells leave balances and holdings unchanged.</li>
+              <li>Portfolio totals match at least one hand calculation.</li>
+              <li>Leaderboard uses simulated account values only.</li>
+              <li>AI text clearly names its source data and limitation.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Presentation evidence</h3>
+            <ul class="checklist">
+              <li>Show the architecture diagram and explain each layer.</li>
+              <li>Show a database table and explain a primary/foreign key.</li>
+              <li>Demonstrate one successful and one rejected trade.</li>
+              <li>Show one automated test passing.</li>
+              <li>Explain the AI rule with a small price example.</li>
+              <li>State clearly that no money, brokerage, or advice is involved.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        TradeSim planning document · Keep this file alongside the project and update its milestone status as you learn.
+      </footer>
+    </main>
+  </body>
+</html>

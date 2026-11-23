@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradeSim · Week 11: explain the pattern</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f2f5fa; color:#17243b; font:17px/1.65 system-ui,sans-serif; }
+    header { background:#102444; color:white; padding:60px max(24px,calc((100vw - 1000px)/2)); }
+    header p { max-width:760px; color:#d5e4f7; }
+    h1 { font-size:clamp(2.4rem,6vw,4rem); line-height:1.12; letter-spacing:-.035em; margin:12px 0 24px; }
+    h2 { line-height:1.25; margin-top:0; } h3 { margin-top:0; }
+    a { color:#244fca; text-underline-offset:3px; overflow-wrap:anywhere; }
+    header a { color:white; } a:focus-visible { outline:3px solid #b96c00; outline-offset:4px; }
+    main { max-width:1064px; margin:auto; padding:32px; }
+    nav { display:flex; flex-wrap:wrap; gap:12px 24px; margin-bottom:28px; }
+    section { padding:30px; background:white; border:1px solid #dce4ee; border-radius:16px; margin-bottom:24px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; font-weight:750; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .card { padding:20px; background:#f5f8fe; border:1px solid #dce4ee; border-radius:12px; min-width:0; }
+    .number { font-size:2rem; font-weight:750; margin:4px 0; color:#234cad; }
+    .flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .flow div { background:#102444; color:white; border-radius:12px; padding:18px; }
+    .flow small { display:block; color:#d5e4f7; margin-top:8px; }
+    .note { padding:16px 20px; background:#edf4ff; border-left:4px solid #3967ce; margin:20px 0; }
+    pre { background:#edf2f8; padding:20px; border-radius:10px; white-space:pre-wrap; overflow-wrap:anywhere; }
+    code { font:.9em/1.6 ui-monospace,monospace; overflow-wrap:anywhere; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; }
+    th,td { padding:12px; text-align:left; vertical-align:top; border-bottom:1px solid #dce4ee; overflow-wrap:anywhere; }
+    th { background:#edf2f8; } .table-wrap { overflow-x:auto; }
+    li { margin:10px 0; } footer { text-align:center; color:#53627a; padding:16px; }
+    @media(max-width:700px) { main { padding:16px; } section { padding:22px 18px; } .grid,.flow { grid-template-columns:1fr; } header { padding:42px 24px; } th,td { padding:8px; } }
+    @media print { body { background:white; font-size:11pt; } header { background:white; color:#17243b; padding:20px 0; } header p,header a { color:#17243b; } main { padding:0; } nav { display:none; } section { border:0; padding:16px 0; } .card { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">TradeSim · Week 11 checkpoint</div>
+    <h1>Five prices.<br>A rule you can explain.</h1>
+    <p>The first rule-based analysis feature is ready. Read the inputs, check the calculation, and explain the label in your own words.</p>
+    <p>591 tests passed · Local classroom app · Verified 2 November 2026</p>
+    <a href="http://127.0.0.1:5051/learn/ACME">Open ACME's explanation →</a>
+  </header>
+  <main>
+    <nav aria-label="Study guide sections"><a href="#example">Worked example</a><a href="#rules">Four rules</a><a href="#code">Code and architecture</a><a href="#checks">Evidence</a><a href="#tasks">Your tasks</a></nav>
+    <section id="example">
+      <h2>Start with numbers you can check</h2>
+      <p>ACME's selected prices are <strong>$116, $118, $120, $123, and $125</strong>. They are fictional teaching samples, dated January 1–5, 2026. No real market service is involved.</p>
+      <div class="grid">
+        <div class="card"><h3>Five-sample average</h3><p class="number">$120.40</p><p>(116 + 118 + 120 + 123 + 125) ÷ 5</p></div>
+        <div class="card"><h3>Sample price change</h3><p class="number">+7.76%</p><p>(125 − 116) ÷ 116 × 100, rounded</p></div>
+      </div>
+      <p>The neighboring steps are +$2, +$2, +$3, and +$2. None decreases, and the latest price is above the average. Our classroom rule returns <strong>Rising</strong>.</p>
+      <div class="note">This describes saved observations. It does not predict the next price or recommend a trade. It is a human-written rule system, not a trained machine-learning model.</div>
+      <p>A moving average is a fixed-size window: when a newer sample is saved, include it and drop the oldest of the previous five. Five samples are not necessarily five days. Dates remain visible so you can see the actual period.</p>
+    </section>
+    <section id="rules">
+      <h2>The four labels have explicit rules</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Label</th><th>Evidence required</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Flat</strong></td><td>All five prices are equal.</td></tr>
+          <tr><td><strong>Rising</strong></td><td>No neighboring step decreases; newest price is above the exact average.</td></tr>
+          <tr><td><strong>Falling</strong></td><td>No neighboring step increases; newest price is below the exact average.</td></tr>
+          <tr><td><strong>Mixed</strong></td><td>The window contains both increases and decreases.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Zero-change steps are allowed for Rising and Falling. A positive overall change alone is not enough for Rising. For example, <strong>100, 130, 90, 110, 120</strong> ends 20% higher but contains a decrease, so its label is Mixed.</p>
+      <p>With fewer than five valid samples, the page says <strong>Not enough samples</strong>, shows the available count and prices, and leaves the calculated metrics unavailable.</p>
+      <p>Normal bundled examples: <a href="http://127.0.0.1:5051/learn/ACME">ACME · Rising</a>, <a href="http://127.0.0.1:5051/learn/BRAVO">BRAVO · Falling</a>, <a href="http://127.0.0.1:5051/learn/CEDAR">CEDAR · Flat</a>.</p>
+    </section>
+    <section id="code">
+      <h2>Follow one request through the application</h2>
+      <div class="flow" role="list" aria-label="Explanation request flow">
+        <div role="listitem"><strong>1. Flask route →</strong><small>app.py receives GET /learn/ACME and calls the loader.</small></div>
+        <div role="listitem"><strong>2. Read snapshot →</strong><small>load_trend selects the company and five newest saved quotes.</small></div>
+        <div role="listitem"><strong>3. Pure calculation →</strong><small>analyze_samples validates, calculates and classifies without writing data.</small></div>
+        <div role="listitem"><strong>4. HTML page</strong><small>trend.html displays the facts, rule, formula and limitations.</small></div>
+      </div>
+      <p>A read snapshot is like one photograph of a record book. It prevents the page from combining a company's name from before an edit with prices from after it. The loader selects by saved timestamp, then reverses the selected list for oldest-to-newest display.</p>
+      <p>A <strong>pure function</strong> gives the same result for the same input and changes no saved records. Small example lists can test it without a database or browser.</p>
+      <pre><code>prices = [sample['price_cents'] for sample in saved]
+total = sum(prices)
+comparison = 5 * prices[-1] - total</code></pre>
+      <p>The first line extracts each price into a list. The second adds them. In the third, <code>prices[-1]</code> means the final price. Comparing five times that price with the sum is equivalent to comparing the latest price with the average, without rounding the average first.</p>
+      <p>For $99.99, $100, $100, $100, $100, the average is $99.998 but displays as $100.00. The exact newest price is still slightly above it. Classifying before display rounding preserves that difference.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Read this file</th><th>What to find</th></tr></thead>
+        <tbody>
+          <tr><td><a href="trends.py">trends.py</a></td><td>Input validation, insufficient-data return, arithmetic, four rules, snapshot loader.</td></tr>
+          <tr><td><a href="app.py">app.py</a></td><td>The Learn and per-stock explanation routes.</td></tr>
+          <tr><td><a href="templates/trend.html">trend.html</a></td><td>How returned dictionary fields become readable content.</td></tr>
+          <tr><td><a href="tests/test_trends.py">test_trends.py</a></td><td>64 cases covering calculations, errors, privacy, reading and imports.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The database still has eight tables. Six older quotes were added to the existing quote table, bringing the bundled total to fifteen. Latest prices remain $125, $80 and $50; existing trade prices, accounts and history were preserved.</p>
+    </section>
+    <section id="checks">
+      <h2>How we know the feature follows its specification</h2>
+      <p>You approved <a href="docs/specs/0011-explainable-trends.md">specification 0011</a>. The <a href="docs/plans/0011-explainable-trends-plan.md">implementation/test plan</a> came next, followed by tests run against the unimplemented feature. Only then was application code added.</p>
+      <ul>
+        <li><strong>Before implementation:</strong> 61 expected failures and 61 passing inherited checks in the selected tests.</li>
+        <li><strong>Final full suite:</strong> 591 passed in 24.07 seconds, including 64 new Week 11 cases.</li>
+        <li><strong>Browser:</strong> four labels, incomplete data, exact large values, phone/desktop layouts, navigation and keyboard focus checked with separate teaching data.</li>
+        <li><strong>Main storage:</strong> backup verified first; only the six approved older samples added; all earlier records and latest quote IDs/prices preserved.</li>
+      </ul>
+      <p>Run the focused checks from the project folder:</p>
+      <pre><code>source .venv/bin/activate
+python -m pytest tests/test_trends.py -q</code></pre>
+      <p>Read the <a href="docs/lessons/0011-verification.md">verification record and screenshots</a>. This remains a local classroom application, not a production deployment or a complete accessibility certification.</p>
+    </section>
+    <section id="tasks">
+      <h2>Your small learning tasks</h2>
+      <ol>
+        <li>Open ACME's explanation and calculate its average by hand. Explain why the newest sample belongs in the five-sample window.</li>
+        <li>Predict the label for 100, 120, 110, 130, 140. Point to the step that determines why it cannot be Rising.</li>
+        <li>Find the early return for fewer than five samples in <code>analyze_samples()</code>. Explain why it uses <code>None</code> rather than zero for unavailable metrics.</li>
+        <li>Choose one arithmetic test and one route test. Explain what each proves and why both are useful.</li>
+        <li>Explain the request flow aloud: browser → Flask → snapshot loader → calculation → template.</li>
+      </ol>
+      <p><strong>Presentation practice:</strong> “My explainer applies four rules I wrote to five saved fictional prices. It displays the numbers and the rule behind each label. It does not train a model, predict a future price, or recommend a trade.”</p>
+      <p>The <a href="docs/lessons/0011-trends-walkthrough.md">detailed beginner walkthrough</a> explains the actual code in smaller pieces. Your exercises remain for you to complete; the software checks do not replace that learning.</p>
+      <p>Week 12's broader educational insight generator is still a future increment. Review the earlier <a href="tradesim-week-10-guide.html">Week 10 architecture guide</a> or <a href="tradesim-project-plan.html">original 16-week plan</a> for context.</p>
+    </section>
+    <footer>TradeSim · Fictional samples and virtual money only · Educational use, not financial advice</footer>
+  </main>
+</body>
+</html>

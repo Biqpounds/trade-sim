@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradeSim · Your Week 10 study guide</title>
+  <style>
+    :root { color-scheme: light; --ink:#17243b; --muted:#506178; --blue:#234fca; --line:#dbe4ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f3f6fb; color:var(--ink); font:17px/1.65 system-ui,sans-serif; }
+    header { background:#102444; color:white; padding:64px max(24px,calc((100vw - 1060px)/2)); }
+    header p { max-width:760px; color:#d1dff4; }
+    h1 { font-size:clamp(2.4rem,6vw,4.4rem); line-height:1.08; letter-spacing:-.04em; margin:14px 0 24px; }
+    h2 { font-size:1.8rem; line-height:1.2; margin:0 0 20px; }
+    h3 { line-height:1.3; margin:0 0 12px; }
+    p { margin:12px 0; } a { color:var(--blue); text-underline-offset:3px; overflow-wrap:anywhere; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #c77700; outline-offset:4px; }
+    header a { color:#fff; } .eyebrow { font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; font-weight:750; }
+    .badges { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+    .badge { border:1px solid #597295; border-radius:30px; padding:5px 14px; font-size:.87rem; }
+    .layout { max-width:1124px; margin:auto; padding:32px; }
+    nav { display:flex; flex-wrap:wrap; gap:10px 24px; padding:0 0 30px; }
+    section { background:white; border:1px solid var(--line); border-radius:18px; padding:32px; margin-bottom:24px; scroll-margin-top:20px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .card { padding:22px; border:1px solid var(--line); border-radius:12px; background:#fafcff; min-width:0; }
+    .label { color:var(--blue); font-weight:750; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; }
+    .note { border-left:4px solid #4274e4; background:#edf3ff; padding:16px 20px; margin:20px 0; }
+    .flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:24px 0; }
+    .flow div { background:#102444; color:white; padding:20px 15px; border-radius:12px; }
+    .flow small { display:block; color:#c8d9f1; margin-top:8px; line-height:1.5; }
+    code { font: .9em/1.6 ui-monospace,monospace; overflow-wrap:anywhere; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#edf2f8; padding:20px; border-radius:10px; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; font-size:.94rem; }
+    th,td { text-align:left; vertical-align:top; padding:12px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+    th { background:#edf2f8; } .table-wrap { overflow-x:auto; }
+    ul,ol { padding-left:24px; } li { margin:8px 0; }
+    details { border-top:1px solid var(--line); padding:16px 0 0; margin-top:20px; }
+    summary { cursor:pointer; font-weight:700; }
+    .muted { color:var(--muted); font-size:.94rem; }
+    footer { padding:10px 0 36px; text-align:center; color:var(--muted); }
+    @media(max-width:700px) { .layout { padding:16px; } section { padding:24px 20px; } .grid,.flow { grid-template-columns:1fr; } header { padding:42px 24px; } th,td { padding:8px; } }
+    @media print { body { background:white; font-size:11pt; } header { background:white; color:#17243b; padding:20px 0; } header p,header a { color:#17243b; } .layout { padding:0; } nav { display:none; } section { border:0; padding:16px 0; } .card { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">AI Programming class · 16-week project</div>
+    <h1>TradeSim.<br>Understand what you built.</h1>
+    <p>Your checkpoint through Week 10: sample prices, practice trading, a portfolio dashboard, private history, and an optional classroom leaderboard.</p>
+    <div class="badges"><span class="badge">Weeks 1–10 implemented</span><span class="badge">527 tests passed</span><span class="badge">Verified 2 November 2026</span></div>
+    <p><a href="http://127.0.0.1:5051/stocks">Open the local app →</a></p>
+  </header>
+  <main class="layout">
+    <nav aria-label="Guide sections"><a href="#start">Start here</a><a href="#architecture">Architecture</a><a href="#weeks">Weekly lessons</a><a href="#data">Database</a><a href="#math">Calculations</a><a href="#checks">Testing</a><a href="#present">Presentation</a></nav>
+
+    <section id="start">
+      <h2>First, take a short tour</h2>
+      <p>You now have a working classroom simulator. Learning the code is still your next task. Work through the small exercises one week at a time, even though the implementation is ready through Week 10.</p>
+      <ol>
+        <li>Open <a href="http://127.0.0.1:5051/register">Create Account</a> and choose a nickname and a unique practice password. A new account receives $10,000 of virtual cash once.</li>
+        <li>Open Stocks, select ACME, and read its sample date and price. Buy one practice share. Before submitting, calculate the expected cash balance.</li>
+        <li>Open Portfolio. Explain the difference between unspent cash and total account value.</li>
+        <li>Sell the share and open History. Find the separate BUY and SELL records.</li>
+        <li>Read the Leaderboard participation explanation. Joining is optional; leaving removes the listing without removing your trades.</li>
+      </ol>
+      <div class="note"><strong>All prices are frozen fictional samples.</strong> ACME's latest bundled price is $125, BRAVO's $80, and CEDAR's $50. Buying and selling at the same saved price gives zero gain before any sample change. There are no fees, real orders, live feeds, predictions, or AI features yet.</div>
+      <details><summary>Start the app yourself</summary>
+        <p>From this project folder, activate the existing environment. These setup commands can be repeated without resetting records:</p>
+        <pre><code>source .venv/bin/activate
+python -m flask --app app init-db
+python -m flask --app app load-sample-quotes
+python -m flask --app app init-trading
+python -m flask --app app init-leaderboard
+python -m flask --app app run --host 127.0.0.1 --port 5051</code></pre>
+        <p>Open <a href="http://127.0.0.1:5051/">127.0.0.1:5051</a>. If the preview is already running there, use it rather than starting a second server. Control+C stops your terminal server. Restarting the default app signs you out but preserves saved records. See <a href="README.md">README</a> for first-time dependency setup.</p>
+      </details>
+    </section>
+
+    <section id="architecture">
+      <span class="label">How the pieces communicate</span>
+      <h2>One Python application, four responsibilities</h2>
+      <p>Think of a school library: the browser is the service desk, Flask directs the request, Python checks the borrowing rules, and SQLite is the record book. Each part has a different job.</p>
+      <div class="flow" role="list" aria-label="Request flow">
+        <div role="listitem"><strong>1. Browser →</strong><small>HTML shows content. CSS arranges it. A form sends a request.</small></div>
+        <div role="listitem"><strong>2. Flask →</strong><small>A route in app.py selects the correct Python function and checks access.</small></div>
+        <div role="listitem"><strong>3. Python →</strong><small>Feature modules validate input and calculate exact virtual amounts.</small></div>
+        <div role="listitem"><strong>4. SQLite</strong><small>Records persist in a local file. Results return through a template to the browser.</small></div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Part</th><th>Main files</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td>Pages and routes</td><td><a href="app.py">app.py</a>, templates/, static/style.css</td><td>Connect URLs, forms, and rendered pages.</td></tr>
+          <tr><td>Identity and request checks</td><td>auth.py, security.py</td><td>Hash passwords, maintain login sessions, check ownership and form tokens.</td></tr>
+          <tr><td>Prices and trades</td><td><a href="market.py">market.py</a>, <a href="trading.py">trading.py</a></td><td>Read dated samples; validate orders; update related records together.</td></tr>
+          <tr><td>Results and comparison</td><td><a href="history.py">history.py</a>, <a href="valuation.py">valuation.py</a>, <a href="leaderboard.py">leaderboard.py</a></td><td>Read private history, calculate portfolio values, and rank consenting participants.</td></tr>
+          <tr><td>Storage</td><td>database.py, schema.sql, instance/tradesim.db</td><td>Open checked database connections and explicitly initialize storage.</td></tr>
+          <tr><td>Evidence</td><td>tests/, docs/specs/, docs/plans/, docs/lessons/</td><td>Define promises, check behavior, and explain the code.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>A purchase, step by step:</strong> GET displays a form without spending cash. POST checks login, CSRF, whole-share quantity, signed order intent, current quote, and available cash. A database transaction saves cash, holdings, trade, and receipt together. A 303 redirect opens Portfolio.</p>
+      <p>The receipt prevents the same submitted form from making a duplicate trade. A newly opened form represents a new order. Money is stored as integer cents: $125.00 becomes <code>12500</code>, keeping calculations exact.</p>
+    </section>
+
+    <section id="weeks">
+      <span class="label">Learn in small steps</span><h2>Your weekly study path</h2>
+      <p>Each linked lesson explains what was built, why it matters, how its code works, and what to test. Read the relevant code alongside it.</p>
+      <div class="grid">
+        <article class="card"><span class="label">Weeks 1–5 · Foundation</span><h3>Pages, accounts, and saved cash</h3>
+          <p>Routes connect URLs to functions; templates reuse a shared layout; SQLite keeps data after shutdown. Password hashes and sessions support private accounts.</p>
+          <p><strong>Task:</strong> Trace login to Portfolio. Explain why refreshing does not give you another $10,000.</p>
+          <p>Lessons: <a href="docs/lessons/0001-foundation-walkthrough.md">1 · Flask</a>, <a href="docs/lessons/0002-navigation-walkthrough.md">2 · Navigation</a>, <a href="docs/lessons/0003-database-walkthrough.md">3 · Database</a>, <a href="docs/lessons/0004-accounts-walkthrough.md">4 · Accounts</a>, <a href="docs/lessons/0005-portfolio-walkthrough.md">5 · Portfolio</a>.</p>
+        </article>
+        <article class="card"><span class="label">Week 6 · Prices</span><h3>Turn sample data into stock pages</h3>
+          <p>A JSON file holds dated fictional prices. Validation rejects malformed records; an explicit importer saves valid samples. The newest timestamp selects the displayed quote.</p>
+          <p><strong>Concepts:</strong> dictionaries, lists, JSON, validation, sorting, and read-only queries.</p>
+          <p><strong>Task:</strong> Read ACME's three JSON rows, predict the latest price, then check its detail page. Explain why a missing price must not become zero.</p>
+          <p><a href="docs/lessons/0006-quotes-walkthrough.md">Detailed lesson</a> · <a href="docs/specs/0006-sample-quotes.md">Spec</a> · <a href="docs/plans/0006-sample-quotes-plan.md">Plan</a></p>
+          <code>python -m pytest tests/test_quotes.py -q</code>
+        </article>
+        <article class="card"><span class="label">Week 7 · Buying</span><h3>Spend virtual cash safely</h3>
+          <p>A purchase must reduce cash, increase shares and cost basis, and save a trade. All changes succeed together or none do.</p>
+          <p><strong>Concepts:</strong> GET/POST, validation, database transactions, signatures, and duplicate-request protection.</p>
+          <p><strong>Task:</strong> Predict the result of buying two $125 shares with $10,000. Find the test that rejects insufficient cash.</p>
+          <p><a href="docs/lessons/0007-buying-walkthrough.md">Detailed lesson</a> · <a href="docs/specs/0007-simulated-buying.md">Spec</a> · <a href="docs/plans/0007-simulated-buying-plan.md">Plan</a></p>
+          <code>python -m pytest tests/test_buy.py -q</code>
+        </article>
+        <article class="card"><span class="label">Week 8 · Selling and history</span><h3>Keep an accurate receipt book</h3>
+          <p>A sale reduces owned shares and returns virtual cash. Its allocated cost is saved, so later prices cannot rewrite past results.</p>
+          <p><strong>Concepts:</strong> proportional cost, integer rounding, ownership, filtering, and pagination.</p>
+          <p><strong>Task:</strong> Explain why you cannot sell four shares when you own three. Filter History to SELL and identify the execution price.</p>
+          <p><a href="docs/lessons/0008-selling-history-walkthrough.md">Detailed lesson</a> · <a href="docs/specs/0008-selling-and-history.md">Spec</a> · <a href="docs/plans/0008-selling-and-history-plan.md">Plan</a></p>
+          <code>python -m pytest tests/test_sell_history.py -q</code>
+        </article>
+        <article class="card"><span class="label">Week 9 · Dashboard</span><h3>Explain where the value is</h3>
+          <p>Cash, current holdings, and recorded sales answer different questions. A pure calculation function makes their formulas easy to test.</p>
+          <p><strong>Concepts:</strong> aggregation, percentages, pure functions, missing values, consistent snapshots, responsive cards.</p>
+          <p><strong>Task:</strong> Work through the example below. Explain realized versus unrealized gain without using the words “real” and “fake” as their definitions.</p>
+          <p><a href="docs/lessons/0009-dashboard-walkthrough.md">Detailed lesson</a> · <a href="docs/specs/0009-portfolio-dashboard.md">Spec</a> · <a href="docs/plans/0009-portfolio-dashboard-plan.md">Plan</a></p>
+          <code>python -m pytest tests/test_valuation.py -q</code>
+        </article>
+        <article class="card"><span class="label">Week 10 · Leaderboard</span><h3>Compare only willing participants</h3>
+          <p>A separate membership list controls participation. Rankings reuse dashboard values and expose only nickname, total value, and return.</p>
+          <p><strong>Concepts:</strong> sorting, ties, foreign keys, privacy defaults, and reusable functions.</p>
+          <p><strong>Task:</strong> Rank $10,100, $10,100, and $10,050. Explain why the ranks are 1, 1, 3, then test joining and leaving.</p>
+          <p><a href="docs/lessons/0010-leaderboard-walkthrough.md">Detailed lesson</a> · <a href="docs/specs/0010-opt-in-leaderboard.md">Spec</a> · <a href="docs/plans/0010-opt-in-leaderboard-plan.md">Plan</a></p>
+          <code>python -m pytest tests/test_leaderboard.py -q</code>
+        </article>
+      </div>
+    </section>
+
+    <section id="data"><span class="label">Eight tables · one local database</span><h2>The database is a set of related record books</h2>
+      <p>A <strong>primary key</strong> identifies a record. A <strong>foreign key</strong> points to a related record. For example, a holding connects a user to a stock using the user's ID and the stock's symbol.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Table</th><th>Stores</th><th>Relationship</th></tr></thead>
+        <tbody>
+          <tr><td><code>users</code></td><td>Nickname, password hash, cash</td><td>One user can have many holdings and trades.</td></tr>
+          <tr><td><code>stocks</code></td><td>Fictional company and symbol</td><td>One stock can have many dated quotes.</td></tr>
+          <tr><td><code>stock_quotes</code></td><td>Price in cents and UTC timestamp</td><td>Each quote belongs to a stock.</td></tr>
+          <tr><td><code>holdings</code></td><td>Shares owned and remaining total cost</td><td>At most one row per user/stock pair.</td></tr>
+          <tr><td><code>transactions</code></td><td>BUY/SELL, quantity, execution price, total, time</td><td>Each completed trade belongs to one user and stock.</td></tr>
+          <tr><td><code>trade_receipts</code></td><td>Successful form nonce and transaction link</td><td>Prevents the same form from producing two trades.</td></tr>
+          <tr><td><code>sale_results</code></td><td>Allocated cost of a completed sale</td><td>Points to its SELL transaction.</td></tr>
+          <tr><td><code>leaderboard_members</code></td><td>Participating user IDs</td><td>At most one membership per user.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The original five tables remain intact. Three extension tables support the new features. Initialization is explicit; simply opening a page never resets the database. A verified backup was saved before preparing the main database for Week 10.</p>
+      <p><strong>Privacy rule:</strong> private queries select the account from its verified session. The leaderboard builds a smaller public result instead of sending a complete portfolio to its template.</p>
+    </section>
+
+    <section id="math"><span class="label">A worked example</span><h2>Follow $10,000 through one practice journey</h2>
+      <p>This example was checked in a separate test database. Its later $150 quote is a teaching fixture; the normal bundled ACME price remains $125.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Step</th><th>Cash</th><th>Shares / cost basis</th><th>What changed?</th></tr></thead>
+        <tbody>
+          <tr><td>Start</td><td>$10,000</td><td>0 / $0</td><td>Starting virtual money, credited once.</td></tr>
+          <tr><td>Buy 3 at $125</td><td>$9,625</td><td>3 / $375</td><td>$375 moves from cash into holdings.</td></tr>
+          <tr><td>Later sample is $150</td><td>$9,625</td><td>3 / $375</td><td>Sample value is $450; unrealized gain is $75.</td></tr>
+          <tr><td>Sell 1 at $150</td><td>$9,775</td><td>2 / $250</td><td>$25 gain is realized; $50 stays unrealized.</td></tr>
+          <tr><td>Sell remaining 2</td><td>$10,075</td><td>0 / $0</td><td>All $75 is realized; no shares remain.</td></tr>
+        </tbody>
+      </table></div>
+      <pre><code>Position value = shares × latest saved sample price
+Unrealized result = position value − remaining cost basis
+Realized result = sale proceeds − allocated purchase cost
+Total virtual value = cash + sum of position values
+Return = (total virtual value − starting cash) / starting cash × 100</code></pre>
+      <p>For a partial sale, allocated cost is <code>total_cost × shares_sold // shares_owned</code>. Integer division leaves any fraction of a cent with the remaining shares. A final sale removes all remaining cost, so cents are not lost.</p>
+      <p>A missing quote produces “Unavailable” for dependent totals. A historical sale with no saved cost also has an unavailable realized result. Unknown information must not be replaced with an invented zero.</p>
+    </section>
+
+    <section id="checks"><span class="label">Specification-driven development</span><h2>Promises first. Checks before code.</h2>
+      <p>For each week: write the specification, write its implementation/test plan, define pytest checks and confirm their expected failures, implement the behavior, then verify and explain it. Your instruction to continue step by step through Week 10 authorized these increments without additional pauses. Their files record that authorization; they do not claim that you individually reviewed each new document.</p>
+      <div class="grid">
+        <div class="card"><h3>Unit tests</h3><p>Check one small idea, such as allocating the cost of one share or formatting a percentage. These make it easy to identify an arithmetic mistake.</p></div>
+        <div class="card"><h3>Integration tests</h3><p>Check routes, sessions, forms, and temporary databases together. They verify ownership, rejected orders, duplicate submissions, rollback, and concurrent spending.</p></div>
+      </div>
+      <pre><code>source .venv/bin/activate
+python -m pytest -q</code></pre>
+      <p><strong>Final result: 527 passed in 24.19 seconds.</strong> A browser walkthrough checked buying, selling, history, dashboard values, participation, keyboard focus, and narrow/wide layouts. Tests used separate databases, not your main account.</p>
+      <p><a href="docs/lessons/0010-browser-verification.md">Read the verification record and screenshots →</a></p>
+      <p class="muted">This is a local classroom checkpoint. It is not a public deployment or a complete security/accessibility certification. Leaderboard calculation currently processes all participants before displaying up to 50; it is intended for classroom-sized data.</p>
+    </section>
+
+    <section id="present"><span class="label">Practice explaining it</span><h2>Your two-minute presentation outline</h2>
+      <ol>
+        <li><strong>Purpose:</strong> “TradeSim lets students practice with virtual cash and fictional stock prices.”</li>
+        <li><strong>Architecture:</strong> “The browser sends a request to Flask. Python validates it and SQLite saves the records. Templates display the result.”</li>
+        <li><strong>One trade:</strong> Demonstrate a purchase, its cash/share changes, and its history record. Explain the all-or-nothing transaction.</li>
+        <li><strong>Results:</strong> Explain cash, cost basis, realized gain, unrealized gain, and return using the worked example.</li>
+        <li><strong>Privacy and testing:</strong> Show optional leaderboard participation and explain one rejected-order test.</li>
+        <li><strong>Current boundary:</strong> “AI is planned for Weeks 11–13. This checkpoint supplies measured data that an educational explainer can later describe.”</li>
+      </ol>
+      <p>Before moving on, explain a function from each week's module in your own words and complete its small exercises. The build is verified; your understanding grows by reading, predicting, trying, and explaining.</p>
+      <p>Next planned milestone: Week 11's trend explainer, beginning with a specification. The original <a href="tradesim-project-plan.html">16-week project plan</a> and <a href="docs/tradesim-phase-guide.md">phase guide</a> remain available.</p>
+    </section>
+    <footer>TradeSim · Classroom learning only · No real money or real trades</footer>
+  </main>
+</body>
+</html>

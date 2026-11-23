@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} · TradeSim{% endblock %}
+
+{% block content %}
+  <section class="welcome-card" aria-labelledby="page-heading">
+    <p class="eyebrow">EXPLORE TRADESIM</p>
+    <h1 id="page-heading">{{ page_title }}</h1>
+    <p class="status-label">Coming soon</p>
+    {% if account_name %}<p class="private-identity">Private page for <strong>{{ account_name }}</strong>.</p>{% endif %}
+    <p>{{ description }}</p>
+    <a class="back-link" href="{{ url_for('home') }}">Back to Home <span aria-hidden="true">→</span></a>
+  </section>
+{% endblock %}

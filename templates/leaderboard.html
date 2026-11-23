@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Leaderboard · TradeSim{% endblock %}
+{% block content %}
+<section class="welcome-card portfolio-card" aria-labelledby="page-heading">
+  <p class="eyebrow">OPTIONAL CLASSROOM CHALLENGE</p>
+  <h1 id="page-heading">Leaderboard</h1>
+  {% if config.get('MARKET_MODE')=='online' %}<p class="field-help">Calculated at {{ board.as_of }} (UTC), using one consistent saved-price snapshot. Holdings need prices successfully checked within five minutes, observed within seven days. Provider prices may be delayed.</p>
+  {% else %}<p class="sample-notice">Fictional sample data — not live market prices.</p>{% endif %}
+  <p class="field-help">Rankings compare total virtual value against the common $10,000 start. Equal values share a rank. This learning exercise does not predict investing ability.</p>
+  {% if not board.ready %}
+    <p>Leaderboard setup is pending. Your account remains private and unlisted.</p>
+  {% else %}
+    <section class="stock-card" aria-labelledby="participation-heading">
+      <h2 id="participation-heading">Choose whether to participate</h2>
+      <p>Joining shares your nickname, total virtual value, and return with anyone who can open this app. Your cash breakdown, holdings, and transaction history stay private. You can leave at any time.</p>
+      {% if g.user %}
+        <p>{{ 'You have joined the leaderboard.' if board.joined else 'You are not listed. Participation is optional.' }}</p>
+        {% if board.own_waiting %}<p>{{ 'Your account needs complete, recently checked prices and consistent holdings before it can be ranked. Legacy holdings or unresolved corporate actions also prevent ranking.' if config.get('MARKET_MODE')=='online' else 'Your account is awaiting complete sample prices before it can be ranked.' }}</p>{% endif %}
+        <form method="post" action="{{ url_for('leaderboard_participation') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <input type="hidden" name="action" value="{{ 'leave' if board.joined else 'join' }}" />
+          <button class="primary-button" type="submit">{{ 'Leave leaderboard' if board.joined else 'Join leaderboard' }}</button>
+        </form>
+      {% else %}<a class="back-link" href="{{ url_for('auth.login') }}">Log in to choose participation →</a>{% endif %}
+    </section>
+    <h2>Classroom rankings</h2>
+    <p class="field-help">Showing up to 50 of {{ board.eligible_count }} eligible participants. Values use the latest saved {{ 'Yahoo observations' if config.get('MARKET_MODE')=='online' else 'samples' }} for each holding.</p>
+    {% if board.waiting %}<p class="field-help">{{ board.waiting }} participant(s) are awaiting {{ 'complete, recently checked valuations' if config.get('MARKET_MODE')=='online' else 'complete sample prices' }} and are not ranked yet.</p>{% endif %}
+    <ol class="ranking-list" aria-label="Classroom rankings">
+    {% for entry in board.entries %}
+      <li class="stock-card"><h3>Rank {{ entry.rank }} · {{ entry.username }}</h3><dl class="facts"><dt>Total virtual value</dt><dd>{{ entry.total_value|value_money }}</dd><dt>Return since start</dt><dd>{{ entry.return_percent }}</dd></dl></li>
+    {% else %}<li>No eligible participants yet. Joining is optional.</li>{% endfor %}
+    </ol>
+  {% endif %}
+</section>
+{% endblock %}

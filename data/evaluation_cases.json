@@ -1,0 +1,453 @@
+{
+  "version": "classroom-cases-v1",
+  "cases": [
+    {
+      "id": "rising",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 400,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 500,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Rising",
+        "average_cents": 300,
+        "average_relation": "above",
+        "price_change_cents": 400,
+        "percent_change": "+400.00%",
+        "range_cents": 400
+      }
+    },
+    {
+      "id": "falling",
+      "samples": [
+        {
+          "price_cents": 500,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 400,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Falling",
+        "average_cents": 300,
+        "average_relation": "below",
+        "price_change_cents": -400,
+        "percent_change": "-80.00%",
+        "range_cents": 400
+      }
+    },
+    {
+      "id": "flat",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Flat",
+        "average_cents": 100,
+        "average_relation": "equal to",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 0
+      }
+    },
+    {
+      "id": "rising-pauses",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Rising",
+        "average_cents": 180,
+        "average_relation": "above",
+        "price_change_cents": 200,
+        "percent_change": "+200.00%",
+        "range_cents": 200
+      }
+    },
+    {
+      "id": "falling-pauses",
+      "samples": [
+        {
+          "price_cents": 500,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 500,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 300,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Falling",
+        "average_cents": 340,
+        "average_relation": "below",
+        "price_change_cents": -400,
+        "percent_change": "-80.00%",
+        "range_cents": 400
+      }
+    },
+    {
+      "id": "mixed-positive",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 150,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 110,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 130,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 120,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Mixed",
+        "average_cents": 122,
+        "average_relation": "below",
+        "price_change_cents": 20,
+        "percent_change": "+20.00%",
+        "range_cents": 50
+      }
+    },
+    {
+      "id": "mixed-negative",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 150,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 80,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 120,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 90,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Mixed",
+        "average_cents": 108,
+        "average_relation": "below",
+        "price_change_cents": -10,
+        "percent_change": "-10.00%",
+        "range_cents": 70
+      }
+    },
+    {
+      "id": "mixed-zero",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 150,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 80,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 120,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Mixed",
+        "average_cents": 110,
+        "average_relation": "below",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 70
+      }
+    },
+    {
+      "id": "rounding-tie",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 99,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Mixed",
+        "average_cents": 100,
+        "average_relation": "above",
+        "price_change_cents": 0,
+        "percent_change": "0.00%",
+        "range_cents": 1
+      }
+    },
+    {
+      "id": "tiny-cents",
+      "samples": [
+        {
+          "price_cents": 1,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 2,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 3,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 4,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 5,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Rising",
+        "average_cents": 3,
+        "average_relation": "above",
+        "price_change_cents": 4,
+        "percent_change": "+400.00%",
+        "range_cents": 4
+      }
+    },
+    {
+      "id": "round-half-up",
+      "samples": [
+        {
+          "price_cents": 3200,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 3200,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        },
+        {
+          "price_cents": 3200,
+          "recorded_at": "2026-01-03T12:00:00Z"
+        },
+        {
+          "price_cents": 3200,
+          "recorded_at": "2026-01-04T12:00:00Z"
+        },
+        {
+          "price_cents": 3300,
+          "recorded_at": "2026-01-05T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "complete",
+        "label": "Rising",
+        "average_cents": 3220,
+        "average_relation": "above",
+        "price_change_cents": 100,
+        "percent_change": "+3.13%",
+        "range_cents": 100
+      }
+    },
+    {
+      "id": "incomplete",
+      "samples": [
+        {
+          "price_cents": 100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        },
+        {
+          "price_cents": 200,
+          "recorded_at": "2026-01-02T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "incomplete",
+        "count": 2
+      }
+    },
+    {
+      "id": "empty",
+      "samples": [],
+      "expected": {
+        "outcome": "incomplete",
+        "count": 0
+      }
+    },
+    {
+      "id": "invalid-zero",
+      "samples": [
+        {
+          "price_cents": 0,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "invalid"
+      }
+    },
+    {
+      "id": "invalid-negative",
+      "samples": [
+        {
+          "price_cents": -100,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "invalid"
+      }
+    },
+    {
+      "id": "invalid-malformed",
+      "samples": [
+        {
+          "price_cents": "one hundred",
+          "recorded_at": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "invalid"
+      }
+    },
+    {
+      "id": "invalid-boolean",
+      "samples": [
+        {
+          "price_cents": true,
+          "recorded_at": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "expected": {
+        "outcome": "invalid"
+      }
+    },
+{"id":"large-integer","samples":[{"price_cents":9223372036854775807,"recorded_at":"2026-01-01T12:00:00Z"},{"price_cents":9223372036854775807,"recorded_at":"2026-01-02T12:00:00Z"},{"price_cents":9223372036854775807,"recorded_at":"2026-01-03T12:00:00Z"},{"price_cents":9223372036854775807,"recorded_at":"2026-01-04T12:00:00Z"},{"price_cents":9223372036854775807,"recorded_at":"2026-01-05T12:00:00Z"}],"expected":{"outcome":"complete","label":"Flat","average_cents":9223372036854775807,"average_relation":"equal to","price_change_cents":0,"percent_change":"0.00%","range_cents":0}}
+  ]
+}

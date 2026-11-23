@@ -1,0 +1,9 @@
+<section class="market-controls" data-market-panel data-symbol="{{ refresh_symbol|default('', true) }}" aria-label="Market data refresh">
+  <form method="post" action="{{ url_for('market_refresh') }}" data-market-refresh>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if refresh_symbol %}<input type="hidden" name="symbol" value="{{ refresh_symbol }}">{% endif %}
+    <button class="primary-button" type="submit">Refresh prices</button>
+  </form>
+  <p class="field-help" data-refresh-message role="status">Yahoo Finance via yfinance. Available prices may be delayed. Checks are shared and limited to once per minute.</p>
+  <noscript><p>Use Refresh prices, then reopen this page to see the result. Trading and chart data tables work without JavaScript.</p></noscript>
+</section>

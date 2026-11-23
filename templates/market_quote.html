@@ -1,0 +1,14 @@
+{% if stock.quote %}
+  <p class="stock-price">{{ stock.quote.price_cents|money }} <span class="price-currency">USD</span></p>
+  <p class="data-status">{{ stock.quote.status }}</p>
+  <p class="field-help">{{ stock.quote.observation_label }}: <time>{{ stock.quote.observed_at }}</time></p>
+  <p class="field-help">Last successful check: {{ stock.quote.checked_at }} (UTC)</p>
+  <p class="field-help">Observation age: {{ stock.quote.age_label }}. Age is calculated when this page loads.</p>
+  {% if stock.quote.previous_close_cents %}
+    <p>Change from previous trading close: <strong>{{ (stock.quote.price_cents-stock.quote.previous_close_cents)|signed_money }}</strong></p>
+  {% else %}<p class="field-help">Previous-close change unavailable.</p>{% endif %}
+{% else %}
+  <p class="stock-price">Price unavailable</p><p class="field-help">Refresh to request a verified Yahoo price. Trading is unavailable until then.</p>
+{% endif %}
+{% if stock.market_status.error %}<p class="market-warning">{{ stock.market_status.error }}{% if stock.market_status.retry_after %} Retry after {{ stock.market_status.retry_after }} (UTC).{% endif %}</p>{% endif %}
+{% if stock.market_status.pending %}<p class="field-help">A price check is in progress.</p>{% endif %}

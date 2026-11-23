@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ side|title }} {{ trade.stock.symbol }} · TradeSim{% endblock %}
+{% block content %}
+<section class="welcome-card form-card portfolio-card" aria-labelledby="page-heading">
+  <p class="eyebrow">SIMULATED TRADE · VIRTUAL MONEY ONLY</p>
+  <h1 id="page-heading">{{ side|title }} {{ trade.stock.symbol }}</h1>
+  <p>{{ trade.stock.company_name }}</p>
+  {% if trade.stock.is_online %}<p class="sample-notice">Yahoo Finance via yfinance. Simulated trades only; prices may be delayed.</p>
+  {% else %}<p class="sample-notice">Fictional sample data — not live market prices.</p>{% endif %}
+  <p>Available virtual cash: <strong>{{ trade.cash|money }}</strong></p>
+  <p>Shares you own: <strong>{{ trade.owned }}</strong></p>
+  {% if error %}<div class="error-summary" role="alert"><p>{{ error }}</p><p>Review this fresh form before trying again.</p></div>{% endif %}
+  {% if trade.stock.quote %}
+    <p>Price per share: <strong>{{ trade.stock.quote.price_cents|money }}</strong></p>
+    {% if trade.stock.is_online %}<p class="field-help">{{ trade.stock.quote.observation_label }}: {{ trade.stock.quote.observed_at }}. Checked: {{ trade.stock.quote.checked_at }} (UTC). Both buying and selling use this price. No fees. Reopen the form if the quote changes or becomes stale; the form itself expires in 15 minutes.</p>
+    {% else %}<p class="field-help">Sample time: {{ trade.stock.quote.recorded_at }} (UTC). Total = shares × this saved price. No fees. This form expires in 15 minutes.</p>{% endif %}
+    {% if trade.blocked %}<p class="market-warning" role="status">{{ trade.blocked }}</p>
+    {% else %}
+    <form class="account-form" method="post"{% if trade.stock.is_online %} data-trade-estimate data-price="{{ trade.stock.quote.price_cents }}" data-side="{{ side }}" data-owned="{{ trade.owned }}" data-cost="{{ trade.holding_cost or 0 }}"{% endif %}>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <input type="hidden" name="intent" value="{{ trade.intent }}" />
+      <div class="form-field"><label for="shares">Whole shares</label>
+        <input id="shares" name="shares" type="text" inputmode="numeric" value="1" required aria-describedby="shares-help" />
+        <p class="field-help" id="shares-help">Enter 1–10,000 whole shares. Check the quantity before submitting.</p>
+      </div>
+      {% if trade.stock.is_online %}
+      <p>Estimated {{ 'cost' if side == 'BUY' else 'proceeds' }}: <strong data-total-estimate>{{ trade.stock.quote.price_cents|money }}</strong></p>
+      {% if side=='SELL' %}<p>Estimated allocated purchase cost: <strong data-cost-estimate>Enter a valid quantity</strong></p><p>Estimated realised gain/loss: <strong data-profit-estimate>Enter a valid quantity</strong></p><p class="field-help">Allocated cost uses the pooled purchase cost of your shares. The final receipt records the confirmed result.</p>{% endif %}
+      <noscript><p>Total = quantity × the displayed price. The server checks the final total and available cash/shares when you submit.</p></noscript>
+      {% endif %}
+      <button class="primary-button" type="submit">{{ 'Buy with virtual cash' if side == 'BUY' else 'Sell practice shares' }}</button>
+    </form>
+    {% endif %}
+  {% else %}<p>{{ 'No verified price available. Refresh on the stock details page.' if trade.stock.is_online else 'No sample price loaded.' }} A practice trade cannot be made yet.</p>{% endif %}
+  <a class="back-link" href="{{ url_for('stock_detail', symbol=trade.stock.symbol) }}">Back to stock details →</a>
+</section>
+{% endblock %}

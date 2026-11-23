@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Create Account · TradeSim{% endblock %}
+
+{% block content %}
+  <section class="welcome-card form-card" aria-labelledby="page-heading">
+    <p class="eyebrow">YOUR PRACTICE ACCOUNT</p>
+    <h1 id="page-heading">Create Account</h1>
+    <p>Choose a nickname and a unique practice password. Do not reuse a password from school, email, or banking.</p>
+    <p class="field-help">A new account receives $10,000 in virtual USD once. Log in to see your saved cash in Portfolio. Nothing here uses real money.</p>
+
+    {% if errors %}
+      <div class="error-summary" role="alert">
+        <p>Please correct the following fields:</p>
+        <ul>{% for field, message in errors.items() %}<li><a href="#{{ field }}">{{ message }}</a></li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('auth.register') }}" class="account-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" value="{{ username }}" required
+               aria-describedby="username-help{% if errors.get('username') %} username-error{% endif %}"{% if errors.get('username') %} aria-invalid="true"{% endif %} />
+        <p class="field-help" id="username-help">3–30 letters A–Z, digits, or underscores. Capitalization does not make a different account.</p>
+        {% if errors.get('username') %}<p class="field-error" id="username-error">{{ errors['username'] }}</p>{% endif %}
+      </div>
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required
+               aria-describedby="password-help{% if errors.get('password') %} password-error{% endif %}"{% if errors.get('password') %} aria-invalid="true"{% endif %} />
+        <p class="field-help" id="password-help">15–128 characters. Spaces and Unicode characters are allowed, but not only spaces or control characters. Leading and trailing spaces count.</p>
+        {% if errors.get('password') %}<p class="field-error" id="password-error">{{ errors['password'] }}</p>{% endif %}
+      </div>
+      <div class="form-field">
+        <label for="confirm_password">Confirm password</label>
+        <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required
+               aria-describedby="confirmation-help{% if errors.get('confirm_password') %} confirm_password-error{% endif %}"{% if errors.get('confirm_password') %} aria-invalid="true"{% endif %} />
+        <p class="field-help" id="confirmation-help">Enter exactly the same password again. You will log in separately after creating your account.</p>
+        {% if errors.get('confirm_password') %}<p class="field-error" id="confirm_password-error">{{ errors['confirm_password'] }}</p>{% endif %}
+      </div>
+      <button class="primary-button" type="submit">Create Account</button>
+    </form>
+    <p class="form-switch">Already have a practice account? <a href="{{ url_for('auth.login') }}">Log In</a></p>
+  </section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project_name }}{% endblock %}
+
+{% block content %}
+  <section class="welcome-card" aria-labelledby="welcome-heading">
+    <p class="eyebrow">LEARN · PRACTICE · EXPLORE</p>
+    <h1 id="welcome-heading">Welcome to {{ project_name }}</h1>
+    <p>
+      A practice-only stock-trading simulator. No real money and no real trades
+      are involved.
+    </p>
+    {% if config.get('MARKET_MODE') == 'online' %}
+    <p>Explore ten real companies with Yahoo Finance prices and historical charts. Practise with virtual cash, track gains and losses, and learn how the numbers are calculated.</p>
+    <p class="field-help">Prices may be delayed. This is a local educational simulator, with no brokerage connection.</p>
+    {% else %}<p>Explore portfolio tools and mock trading with fictional sample prices. Educational market insights start with a rule-based explainer in Learn, showing the numbers behind each pattern.</p>{% endif %}
+    <div class="home-actions">
+      {% if g.user %}<a class="primary-link" href="{{ url_for('portfolio') }}">Open your portfolio</a>
+      {% else %}<a class="primary-link" href="{{ url_for('auth.register') }}">Start with $10,000 of virtual cash</a>{% endif %}
+      <a class="back-link" href="{{ url_for('stocks') }}">Explore {{ 'ten companies' if config.get('MARKET_MODE') == 'online' else 'fictional stocks' }} →</a>
+      <a class="back-link" href="{{ url_for('learn') }}">Understand the price patterns →</a>
+    </div>
+  </section>
+{% endblock %}

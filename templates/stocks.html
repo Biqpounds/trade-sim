@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Stocks · TradeSim{% endblock %}
+{% block content %}
+<section class="welcome-card portfolio-card" aria-labelledby="page-heading">
+  <p class="eyebrow">EXPLORE THE PRACTICE MARKET</p>
+  <h1 id="page-heading">{{ 'Legacy fictional stocks' if legacy_catalog else 'Stocks' }}</h1>
+  {% if config.get('MARKET_MODE') == 'online' and not legacy_catalog %}
+  <p>Ten companies. Real market observations. Virtual money.</p>
+  {% include 'market_controls.html' %}
+  <p class="field-help">The same latest available price is used for simulated buying and selling. No fees or spread.</p>
+  <a class="back-link" href="{{ url_for('legacy_stocks') }}">View preserved legacy fictional records →</a>
+  {% else %}
+  <p class="sample-notice">Fictional sample data — not live market prices.</p>
+  <p class="field-help">These saved snapshots stay fixed until a teaching dataset is explicitly imported. They do not track real companies.</p>
+  {% if legacy_catalog %}<p>Legacy records are preserved. New trades in these symbols are disabled in online mode.</p>{% endif %}
+  {% endif %}
+  <div class="stock-list">
+  {% for stock in stocks %}
+    <article class="stock-card">
+      <h2><a href="{{ url_for('stock_detail', symbol=stock.symbol) }}">{{ stock.symbol }} · {{ stock.company_name }}</a></h2>
+      <p class="field-help">{{ stock.sector }}</p>
+      {% if stock.is_online %}{% include 'market_quote.html' %}
+      {% elif stock.quote %}<p class="stock-price">{{ stock.quote.price_cents|money }}</p><p class="field-help">Sample time: <time>{{ stock.quote.recorded_at }}</time> (UTC)</p>
+      {% else %}<p>No sample price loaded.</p>{% endif %}
+      <a class="back-link" href="{{ url_for('stock_detail', symbol=stock.symbol) }}">View {{ stock.symbol }} details →</a>
+    </article>
+  {% else %}<p>No fictional stocks saved.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
