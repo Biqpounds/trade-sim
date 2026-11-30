@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.pyc
+tradesim.db
+tradesim.db-*
+instance/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+
+# Private runtime files and credentials never belong in a public repository.
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+.DS_Store
+
+# Generated deliverables and unrelated coursework stay on this computer.
+dist/
+build/
+output/
+presentation/
+.presentation-build/
+assignment*/
+*Assignment*/
+*.zip
+*.docx
+*.pptx
